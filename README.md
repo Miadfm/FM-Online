@@ -1,8 +1,8 @@
-# 🌐 FM Online — Miadfm Online Tools
+# 🌐 FM Panel Online v1 — Miadfm Online Tools
 
-**12 online tools in a single HTML file.** The online companion to [FM Panel](https://github.com/Miadfm/FM-panel) — same look, same bilingual English / Persian interface, but powered by live data.
+**12 online tools in a single HTML file.** The online companion to [FM Panel Offline](https://github.com/Miadfm/FM-panel) — same look, same bilingual English / Persian interface, but powered by live data.
 
-**Version 1 — Bilingual English / Persian**
+**Version 1 (v1) — Bilingual English / Persian**
 
 ## Sections
 - **🌍 Network** — my IP & location, DNS lookup, domain info, **FM Ping** speed test (ping, jitter, packet loss, download/upload in MB/s with a 4-color rating calibrated for Iran internet 🔴🟡🟢🔵), **FM CF Config Editor** for subscription links and VLESS/Trojan configs
@@ -23,11 +23,11 @@
 
 ---
 
-# 🌐 FM Online — ابزارهای آنلاین Miadfm
+# 🌐 FM Panel Online v1 — ابزارهای آنلاین Miadfm
 
-**12 ابزار آنلاین در یک فایل HTML تکی.** همراه آنلاین [پنل FM](https://github.com/Miadfm/FM-panel) با همان ظاهر و رابط دوزبانه انگلیسی / فارسی، ولی با داده‌های زنده.
+**12 ابزار آنلاین در یک فایل HTML تکی.** همراه آنلاین [FM Panel Offline](https://github.com/Miadfm/FM-panel) با همان ظاهر و رابط دوزبانه انگلیسی / فارسی، ولی با داده‌های زنده.
 
-**نسخه 1 — دوزبانه انگلیسی / فارسی**
+**نسخه 1 (v1) — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
 - **🌍 شبکه** — آی‌پی و موقعیت من، بررسی DNS، اطلاعات دامنه، تست سرعت **FM Ping** (پینگ، جیتر، پکت‌لاس، دانلود/آپلود به مگابایت بر ثانیه با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🔴🟡🟢🔵) و **FM CF Config Editor** برای لینک ساب و کانفیگ‌های VLESS/Trojan

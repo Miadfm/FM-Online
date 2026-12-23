@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FM Online — پنل آنلاین Miadfm</title>
-<meta name="description" content="FM Online: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم و ویرایش کانفیگ" />
+<title>FM Panel Online v1 — پنل آنلاین Miadfm</title>
+<meta name="description" content="FM Panel Online v1: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم و ویرایش کانفیگ" />
 <meta name="theme-color" content="#0f172a" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%90%3C/text%3E%3C/svg%3E" />
 <style>
@@ -110,7 +110,7 @@ summary{cursor:pointer;padding:8px 0;font-weight:bold;color:var(--accent)}
 <button class="lang-toggle" id="langBtn">EN</button>
 <div class="container">
 <header>
-<h1>🌐 FM Online</h1>
+<h1>🌐 FM Panel Online</h1>
 <p data-fa="پنل ابزارهای آنلاین Miadfm — شبکه، بازار، روزمره و وب، همه در یک فایل" data-en="Miadfm online tools panel — network, market, daily & web, all in one file"></p>
 <div class="tool-search"><input id="searchInput" dir="auto" data-fa-ph="🔎 جستجوی ابزار… مثلاً سرعت، دلار، آب‌وهوا" data-en-ph="🔎 Search tools… e.g. speed, dollar, weather" /></div>
 </header>
@@ -118,7 +118,7 @@ summary{cursor:pointer;padding:8px 0;font-weight:bold;color:var(--accent)}
 <main id="pages"></main>
 <div class="no-results" id="noResults" data-fa="ابزاری پیدا نشد 😅" data-en="No tool found 😅"></div>
 <footer>
-<div data-fa="نسخه 1 — Miadfm 🌐 ابزارهای آنلاین؛ داده‌ها از سرویس‌های عمومی گرفته می‌شن" data-en="Version 1 — Miadfm 🌐 Online tools; data comes from public services"></div>
+<div data-fa="FM Panel Online v1 — Miadfm 🌐 ابزارهای آنلاین؛ داده‌ها از سرویس‌های عمومی گرفته می‌شن" data-en="FM Panel Online v1 — Miadfm 🌐 Online tools; data comes from public services"></div>
 </footer>
 </div>
 <script>
@@ -271,7 +271,7 @@ function render(){
 }
 function applyLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="fa"?"rtl":"ltr";
- document.title=LANG==="fa"?"FM Online — پنل آنلاین Miadfm":"FM Online — Miadfm Online Panel";
+ document.title=LANG==="fa"?"FM Panel Online v1 — پنل آنلاین Miadfm":"FM Panel Online v1 — Miadfm Online Panel";
  $("langBtn").textContent=LANG==="fa"?"EN":"FA";
  document.querySelectorAll("[data-fa]").forEach(el=>{el.textContent=LANG==="fa"?el.dataset.fa:el.dataset.en});
  document.querySelectorAll("[data-fa-ph]").forEach(el=>{el.placeholder=LANG==="fa"?el.dataset.faPh:el.dataset.enPh});
