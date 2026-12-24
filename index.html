@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FM Panel Online v1 — پنل آنلاین Miadfm</title>
-<meta name="description" content="FM Panel Online v1: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم و ویرایش کانفیگ" />
+<title>FM Panel Online v2 — پنل آنلاین Miadfm</title>
+<meta name="description" content="FM Panel Online v2: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم و ویرایش کانفیگ" />
 <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -130,6 +130,18 @@ body.light .page-nav{background:rgba(255,255,255,.85)}
 details{margin-top:14px;border:1px solid var(--inner-border);border-radius:12px;padding:6px 14px;background:var(--inner)}
 summary{cursor:pointer;padding:8px 0;font-weight:bold;color:var(--accent)}
 .no-results{display:none;text-align:center;color:var(--muted);padding:34px 0;font-size:16px}
+
+.wx-chart{margin-top:14px;border:1px solid var(--inner-border);border-radius:12px;background:var(--inner);padding:10px 6px 2px;display:none;direction:ltr}
+.wx-chart.show{display:block;animation:fadeUp .3s ease both}
+.wx-chart svg{width:100%;height:auto;display:block}
+.wx-chart .wx-line{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.wx-chart .wx-area{fill:rgba(139,92,246,.18);stroke:none}
+.wx-chart .wx-dot{fill:var(--primary)}
+.wx-chart .wx-rain{fill:#38bdf8;opacity:.35}
+.wx-chart text{fill:var(--muted);font-size:10px;font-family:inherit}
+.wx-chart .wx-tlabel{fill:var(--accent);font-weight:700}
+.up{color:#22c55e}.down{color:#ef4444}
+body.light .up{color:#15803d}body.light .down{color:#b91c1c}
 @media(max-width:760px){body{padding:14px}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.row2,.row3{grid-template-columns:1fr}.nav-tab{flex-basis:92px}header{padding:0 46px}.speed-grid{grid-template-columns:repeat(2,1fr);gap:8px}.speed-cell .n{font-size:19px}}
 </style>
 </head>
@@ -146,8 +158,7 @@ summary{cursor:pointer;padding:8px 0;font-weight:bold;color:var(--accent)}
 <main id="pages"></main>
 <div class="no-results" id="noResults" data-fa="ابزاری پیدا نشد 😅" data-en="No tool found 😅"></div>
 <footer>
-<div data-fa="FM Panel Online v1 — Miadfm 🌐 ابزارهای آنلاین؛ داده‌ها از سرویس‌های عمومی گرفته می‌شن" data-en="FM Panel Online v1 — Miadfm 🌐 Online tools; data comes from public services"></div>
-<a class="fm-star" href="https://github.com/Miadfm/FM-Online" target="_blank" rel="noopener noreferrer" data-fa="⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی" data-en="⭐ If you like the panel, I'd really appreciate a star on GitHub"></a>
+<div data-fa="ابزارهای آنلاین؛ داده‌ها از سرویس‌های عمومی گرفته می‌شن 🌐" data-en="Online tools; data comes from public services 🌐"></div>
 </footer>
 </div>
 <script>
@@ -183,14 +194,92 @@ const rateLoss=v=>v===0?"good":v<=5?"fair":"weak";
 function jitterLoss(rtts,total){let j=0;for(let i=1;i<rtts.length;i++)j+=Math.abs(rtts[i]-rtts[i-1]);return{jitter:rtts.length>1?j/(rtts.length-1):0,loss:total?((total-rtts.length)/total*100):0}}
 function setSpeedCell(id,val,rating){const el=$(id);if(!el)return;el.textContent=val;const cell=el.closest(".speed-cell");if(cell){cell.classList.remove("rate-good","rate-fair","rate-weak","rate-beast");if(rating)cell.classList.add("rate-"+rating);const r=cell.querySelector(".r");if(r)r.textContent=rating?(LANG==="fa"?{beast:"🔵 خفن",good:"🟢 خوب",fair:"🟡 متوسط",weak:"🔴 ضعیف"}[rating]:{beast:"🔵 Beast",good:"🟢 Good",fair:"🟡 Fair",weak:"🔴 Weak"}[rating]):""}}
 window.FMOnlineTest={fmt,fmtPrice,rialToToman,rateSpeed,rateDown,rateUp,ratePing,rateJitter,rateLoss,jitterLoss};
+function median(arr){const a=arr.filter(x=>isFinite(x)).slice().sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function isPrivateIp(ip){
+ if(/^\d+\.\d+\.\d+\.\d+$/.test(ip)){const p=ip.split(".").map(Number);
+  return p[0]===10||p[0]===127||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||(p[0]===169&&p[1]===254)||p[0]===0}
+ const v=String(ip).toLowerCase();
+ return v==="::1"||v.startsWith("fe80:")||v.startsWith("fc")||v.startsWith("fd");
+}
+function parseIceCandidate(cand){
+ const m=String(cand||"").match(/candidate:\S+\s+\d+\s+\S+\s+\d+\s+(\S+)\s+\d+\s+typ\s+(\w+)/i);
+ if(!m)return null;
+ const address=m[1],type=m[2].toLowerCase(),mdns=/\.local$/i.test(address);
+ const isIp=/^\d+\.\d+\.\d+\.\d+$/.test(address)||address.includes(":");
+ const priv=isIp?isPrivateIp(address):false;
+ return{address,type,mdns,isIp,private:priv,public:isIp&&!priv};
+}
+function leakVerdict(publicIp,candidates){
+ const srflx=(candidates||[]).filter(c=>c&&c.type==="srflx"&&c.public).map(c=>c.address);
+ if(!srflx.length)return"none";
+ if(publicIp&&srflx.some(ip=>ip!==publicIp))return"leak";
+ if(publicIp&&srflx.includes(publicIp))return"match";
+ return"unknown";
+}
+function normalizeSiteUrl(raw){
+ let u=String(raw||"").trim();if(!u)return null;
+ if(!/^https?:\/\//i.test(u))u="https://"+u;
+ try{const parsed=new URL(u);if(!parsed.hostname.includes("."))return null;return parsed.href}catch(e){return null}
+}
+function classifySiteCheck(outcome){
+ if(!outcome)return"down";
+ if(outcome.kind==="response")return"up"; /* opaque (no-cors) or any HTTP status = reachable */
+ if(outcome.kind==="error"&&outcome.name==="AbortError")return"timeout";
+ return"down";
+}
+function hourlySeries(hourly,currentTime){
+ if(!hourly||!Array.isArray(hourly.time))return[];
+ const temps=hourly.temperature_2m||[],rain=hourly.precipitation_probability||[];
+ const cur=String(currentTime||"").slice(0,13);
+ let start=hourly.time.findIndex(tm=>String(tm).slice(0,13)>=cur);
+ if(start<0)start=0;
+ return hourly.time.slice(start,start+24).map((tm,i)=>({
+  time:String(tm).slice(11,16),
+  temp:temps[start+i]==null?null:Number(temps[start+i]),
+  rain:rain[start+i]==null?null:Number(rain[start+i])
+ })).filter(p=>p.temp!=null&&isFinite(p.temp));
+}
+function chartPoints(vals,w,h,pad){
+ if(!vals.length)return[];
+ let min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+ if(min===max){min-=1;max+=1}
+ const iw=w-pad*2,ih=h-pad*2;
+ return vals.map((v,i)=>[pad+(vals.length===1?iw/2:iw*i/(vals.length-1)),pad+ih-(v-min)/(max-min)*ih]);
+}
+function fmtChange(pct){
+ if(pct==null||!isFinite(pct))return"";
+ const arrow=pct>0?"▲":pct<0?"▼":"•";
+ return" ("+arrow+" "+Math.abs(pct).toFixed(2)+"%)";
+}
+Object.assign(window.FMOnlineTest,{median,isPrivateIp,parseIceCandidate,leakVerdict,normalizeSiteUrl,classifySiteCheck,hourlySeries,chartPoints,fmtChange});
+
 
 const TGJU_MAP={price_dollar_rl:["USD","دلار آمریکا"],price_eur:["EUR","یورو"],price_gbp:["GBP","پوند انگلیس"],price_aed:["AED","درهم امارات"],price_try:["TRY","لیر ترکیه"],price_chf:["CHF","فرانک سوئیس"],price_cad:["CAD","دلار کانادا"],price_aud:["AUD","دلار استرالیا"],price_cny:["CNY","یوآن چین"],price_jpy:["JPY","ین ژاپن"],price_inr:["INR","روپیه هند"],price_pkr:["PKR","روپیه پاکستان"],price_iqd:["IQD","دینار عراق"],price_afn:["AFN","افغانی"],price_qar:["QAR","ریال قطر"],price_omr:["OMR","ریال عمان"],price_kwd:["KWD","دینار کویت"],price_sar:["SAR","ریال عربستان"],price_myr:["MYR","رینگیت مالزی"],price_thb:["THB","بات تایلند"],price_hkd:["HKD","دلار هنگ‌کنگ"],price_sgd:["SGD","دلار سنگاپور"],price_rub:["RUB","روبل روسیه"],price_azn:["AZN","منات آذربایجان"],price_amd:["AMD","درام ارمنستان"],price_gel:["GEL","لاری گرجستان"],price_kzt:["KZT","تنگه قزاقستان"],price_sek:["SEK","کرون سوئد"],price_nok:["NOK","کرون نروژ"],price_dkk:["DKK","کرون دانمارک"],price_nzd:["NZD","دلار نیوزیلند"],price_zar:["ZAR","رند آفریقای جنوبی"]};
 let tgjuCache=null;
+function tgjuItem(cur,keys,minRial){
+ for(const k of keys){const it=cur[k];if(!it||it.p==null)continue;
+  const v=parseFloat(String(it.p).replace(/,/g,""));
+  if(!(v>(minRial||0)))continue;
+  let pct=it.dp==null?null:parseFloat(String(it.dp).replace(/,/g,""));
+  if(pct!=null&&!isFinite(pct))pct=null;
+  if(pct!=null&&it.dt==="low"&&pct>0)pct=-pct;
+  return{price:v/10,changePct:pct,dir:it.dt||null};}
+ return null;
+}
 function parseTGJU(d){
  const cur=(d&&d.current)||{};const rates={IRT:1};const names={IRT:"تومان"};
  for(const k in TGJU_MAP){const v=cur[k]&&parseFloat(String(cur[k].p).replace(/,/g,""));if(v>0){rates[TGJU_MAP[k][0]]=v/10;names[TGJU_MAP[k][0]]=TGJU_MAP[k][1]}}
  const gold=cur.geram18?parseFloat(String(cur.geram18.p).replace(/,/g,""))/10:null;
- return{rates,names,gold:gold>0?gold:null,source:"TGJU"};
+ const extras={
+  usd:tgjuItem(cur,["price_dollar_rl"]),
+  gold:tgjuItem(cur,["geram18"]),
+  sekee:tgjuItem(cur,["sekee"]),
+  nim:tgjuItem(cur,["nim"]),
+  rob:tgjuItem(cur,["rob"]),
+  /* tether only if quoted in Rial (guard against a USD-denominated ~1 value) */
+  tether:tgjuItem(cur,["crypto-tether-irr","price_tether","tether-irr","usdt-irr","crypto_tether_irr"],10000)
+ };
+ return{rates,names,gold:gold>0?gold:null,extras,source:"TGJU"};
 }
 async function fetchTGJU(force){
  if(tgjuCache&&!force)return tgjuCache;
@@ -205,11 +294,11 @@ async function fetchRatesFallback(){
  if(!d.rates||!d.rates.IRR)throw new Error("rates");
  const usdT=rialToToman(d.rates.IRR);const rates={IRT:1};
  for(const c of["USD","EUR","GBP","AED","TRY","CHF","CAD","AUD","CNY","JPY","INR","RUB"])if(d.rates[c])rates[c]=usdT/d.rates[c];
- return{rates,names:{},gold:null,source:"ExchangeRate-API"};
+ return{rates,names:{},gold:null,extras:{},source:"ExchangeRate-API"};
 }
 async function getRates(){try{return await fetchTGJU()}catch(e){return fetchRatesFallback()}}
 function fxConvert(amt,from,to,rates){return amt*rates[from]/rates[to]}
-window.FMOnlineTest.parseTGJU=parseTGJU;window.FMOnlineTest.fxConvert=fxConvert;window.FMOnlineTest.getRates=getRates;
+window.FMOnlineTest.parseTGJU=parseTGJU;window.FMOnlineTest.tgjuItem=tgjuItem;window.FMOnlineTest.fxConvert=fxConvert;window.FMOnlineTest.getRates=getRates;
 function fillFxOptions(data){
  const codes=Object.keys(data.rates);if(codes.length<2)return;
  for(const id of["fxFrom","fxTo"]){const sel=$(id);if(!sel)continue;const cur=sel.value;
@@ -217,10 +306,10 @@ function fillFxOptions(data){
   sel.value=codes.includes(cur)?cur:(id==="fxFrom"?"USD":"IRT");}
 }
 const SECTIONS=[
- {id:"network",fa:"🌍 شبکه",en:"🌍 Network",dFa:"IP، DNS، دامنه، سرعت اینترنت و ویرایش کانفیگ",dEn:"IP, DNS, domain, speed test & config editor"},
- {id:"market",fa:"💰 بازار",en:"💰 Market",dFa:"دلار و طلا، ارز دیجیتال و تبدیل ارز لحظه‌ای",dEn:"USD & gold, crypto and live currency conversion"},
- {id:"daily",fa:"☀️ روزمره",en:"☀️ Daily",dFa:"آب‌وهوا و مترجم",dEn:"Weather and translator"},
- {id:"web",fa:"🔗 وب",en:"🔗 Web",dFa:"کوتاه‌کننده لینک و بررسی لو رفتن رمز عبور",dEn:"Link shortener and password breach check"},
+ {id:"network",fa:"🌍 شبکه",en:"🌍 Network",dFa:"IP، DNS، دامنه، تست نشت، پینگ جهانی، سرعت اینترنت و ویرایش کانفیگ",dEn:"IP, DNS, domain, leak test, world ping, speed test & config editor"},
+ {id:"market",fa:"💰 بازار",en:"💰 Market",dFa:"دلار، طلا، سکه و تتر، ارز دیجیتال و تبدیل ارز لحظه‌ای",dEn:"USD, gold, coins & Tether, crypto and live currency conversion"},
+ {id:"daily",fa:"☀️ روزمره",en:"☀️ Daily",dFa:"آب‌وهوای ساعتی و مترجم",dEn:"Hourly weather and translator"},
+ {id:"web",fa:"🔗 وب",en:"🔗 Web",dFa:"وضعیت سایت‌ها، کوتاه‌کننده لینک و بررسی لو رفتن رمز عبور",dEn:"Site status, link shortener and password breach check"},
 ];
 function card(id,sec,fa,en,dFa,dEn,body,full,kw){
  return {id,sec,fa,en,kw:kw||"",html:'<section class="card'+(full?" full":"")+'" data-tool="'+id+'" data-kw="'+esc((fa+" "+en+" "+(kw||"")).toLowerCase())+'"><button class="fav-btn" data-fav="'+id+'" title="⭐">☆</button><h2 data-fa="'+esc(fa)+'" data-en="'+esc(en)+'"></h2><p class="desc" data-fa="'+esc(dFa)+'" data-en="'+esc(dEn)+'"></p>'+body+'</section>'};
@@ -232,6 +321,13 @@ card("dns","network","🧭 بررسی DNS","🧭 DNS Lookup","رکوردهای D
  '<label data-fa="دامنه" data-en="Domain"></label><div class="row2"><input id="dnsInput" class="ltr" placeholder="example.com" spellcheck="false"><select id="dnsType"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>NS</option><option>TXT</option></select></div><div class="actions"><button id="dnsBtn" data-fa="بررسی DNS" data-en="Look up"></button></div><div class="status" id="dnsStatus"></div><div class="result-box" id="dnsResult"></div>',false,"dns record دامنه"),
 card("domain","network","🏷️ اطلاعات دامنه","🏷️ Domain Info","ثبت‌کننده، تاریخ ثبت و انقضای دامنه رو نشون می‌ده.","Shows registrar, creation and expiry dates of a domain.",
  '<label data-fa="دامنه" data-en="Domain"></label><input id="domInput" class="ltr" placeholder="example.com" spellcheck="false"><div class="actions"><button id="domBtn" data-fa="دریافت اطلاعات" data-en="Get info"></button></div><div class="status" id="domStatus"></div><div class="result-box" id="domResult"></div>',false,"whois rdap دامنه سایت"),
+card("leak","network","🕵️ تست نشت WebRTC و DNS","🕵️ WebRTC & DNS Leak Test","با VPN وصل شو و تست کن آی‌پی واقعی‌ت از WebRTC لو می‌ره یا نه.","Connect your VPN and check whether your real IP leaks through WebRTC.",
+ '<div class="actions"><button id="leakBtn" data-fa="شروع تست نشت 🕵️" data-en="Start leak test 🕵️"></button></div><div class="status" id="leakStatus"></div><div class="result-box" id="leakResult"></div>'+
+ '<p class="hint" data-fa="آدرس‌های ‎.local‎ (mDNS) یعنی مرورگر آی‌پی داخلی شبکه‌ت رو پنهان کرده و چیز خوبی‌ست ✅ درباره DNS: مرورگر نمی‌تونه سرور DNS سیستم رو مستقیم ببینه، پس این تست فقط دسترسی به سرور DNS-over-HTTPS و اطلاعات اتصال رو نشون می‌ده و ادعای تشخیص نشت DNS نمی‌کنه." data-en="A .local (mDNS) address means the browser hides your local network IP — that is good ✅ About DNS: the browser cannot see your system DNS resolver directly, so this test only shows DNS-over-HTTPS reachability and connection info; it does not claim to detect DNS leaks."></p>',false,"webrtc dns leak vpn نشت آی پی وی پی ان"),
+card("worldping","network","🌐 پینگ چند سرور دنیا","🌐 World Server Ping","زمان پاسخ چند سرور در نقاط مختلف دنیا رو می‌سنجه و رتبه‌بندی می‌کنه.","Measures response time of servers around the world and ranks them.",
+ '<div class="actions"><button id="wpBtn" data-fa="شروع پینگ جهانی 🌐" data-en="Start world ping 🌐"></button></div><div class="status" id="wpStatus"></div><div class="result-box" id="wpResult"></div>'+
+ '<p class="hint" data-fa="این زمان پاسخ HTTP است، نه پینگ ICMP؛ هر سرور 3 دور سنجیده می‌شه و میانه‌اش نشون داده می‌شه. دور اول شامل DNS و TLS هم هست، پس عددها تقریبی‌ان." data-en="This is HTTP response time, not ICMP ping; each server is measured 3 rounds and the median is shown. The first round includes DNS and TLS, so numbers are approximate."></p>',false,"ping world server latency پینگ سرور دنیا فرانکفورت"),
+
 card("speed","network","🚀 تست سرعت اینترنت — FM Ping","🚀 Internet Speed Test — FM Ping","پینگ، جیتر، پکت‌لاس، دانلود و آپلود رو با سرورهای Cloudflare می‌سنجه؛ سرعت‌ها به مگابایت بر ثانیه‌ان.","Measures ping, jitter, packet loss, download and upload via Cloudflare servers; speeds are in MB/s.",
  '<div class="speed-grid">'+
  '<div class="speed-cell"><div class="n" id="spPing">—</div><div class="t" data-fa="پینگ (ms)" data-en="Ping (ms)"></div><div class="r"></div></div>'+
@@ -270,20 +366,24 @@ card("cf","network","🛠️ ویرایش کانفیگ — FM CF Config Editor",
  '<label data-fa="خروجی" data-en="Output"></label><textarea id="cfOutput" class="ltr" readonly spellcheck="false" placeholder="// result ..."></textarea>'+
  '<div class="actions"><button id="cfCopy" class="secondary" data-fa="کپی خروجی" data-en="Copy output"></button><button id="cfDownload" class="secondary" data-fa="دانلود ⬇" data-en="Download ⬇"></button></div>',
  true,"vless trojan subscription config کانفیگ ساب کلودفلر cloudflare fm cf config editor"),
-card("gold","market","💵 دلار و طلا","💵 USD & Gold","قیمت لحظه‌ای دلار و طلای 18 عیار در بازار ایران.","Live USD and 18k gold prices in the Iranian market.",
- '<div class="actions"><button id="goldBtn" data-fa="دریافت قیمت‌ها" data-en="Get prices"></button></div><div class="status" id="goldStatus"></div><div class="result-box" id="goldResult"></div>',false,"dollar gold دلار طلا قیمت"),
+card("gold","market","💵 دلار، طلا، سکه و تتر","💵 USD, Gold, Coins & Tether","قیمت لحظه‌ای دلار، طلای 18 عیار، سکه امامی، نیم‌سکه، ربع‌سکه و تتر با تغییر روزانه، از TGJU.","Live USD, 18k gold, Emami/half/quarter coin and Tether prices with daily change, from TGJU.",
+ '<div class="actions"><button id="goldBtn" data-fa="دریافت قیمت‌ها" data-en="Get prices"></button></div><div class="status" id="goldStatus"></div><div class="result-box" id="goldResult"></div>',false,"dollar gold coin tether دلار طلا سکه نیم ربع تتر قیمت tgju"),
 card("crypto","market","🪙 ارز دیجیتال","🪙 Crypto Prices","قیمت لحظه‌ای بیت‌کوین، اتریوم، تتر و بقیه.","Live prices for Bitcoin, Ethereum, Tether and more.",
  '<div class="actions"><button id="cryptoBtn" data-fa="دریافت قیمت‌ها" data-en="Get prices"></button></div><div class="status" id="cryptoStatus"></div><div class="result-box" id="cryptoResult"></div>',false,"bitcoin ethereum crypto بیت کوین تتر"),
 card("fx","market","💱 تبدیل ارز","💱 Currency Converter","تبدیل ارزها با قیمت‌های TGJU؛ همون قیمتی که توی کارت دلار و طلا می‌بینی.","Convert currencies with TGJU prices — the same prices shown in the USD & gold card.",
  '<label data-fa="مقدار" data-en="Amount"></label><input id="fxAmount" class="ltr" type="number" value="1" min="0">'+
  '<div class="row2"><div><label data-fa="از" data-en="From"></label><select id="fxFrom"><option>USD</option><option>EUR</option><option value="IRT" data-fa="تومان" data-en="Toman"></option><option>AED</option><option>TRY</option><option>GBP</option></select></div><div><label data-fa="به" data-en="To"></label><select id="fxTo"><option value="IRT" data-fa="تومان" data-en="Toman"></option><option>USD</option><option>EUR</option><option>AED</option><option>TRY</option><option>GBP</option></select></div></div>'+
  '<div class="actions"><button id="fxBtn" data-fa="تبدیل کن" data-en="Convert"></button></div><div class="status" id="fxStatus"></div><div class="result-box" id="fxResult"></div>',false,"currency exchange ارز دلار تبدیل tgju"),
-card("weather","daily","☀️ آب‌وهوا","☀️ Weather","آب‌وهوای فعلی هر شهری رو نشون می‌ده.","Shows current weather for any city.",
- '<label data-fa="شهر" data-en="City"></label><input id="wxCity" dir="auto" data-fa-ph="مثلاً تهران" data-en-ph="e.g. Tehran"><div class="actions"><button id="wxBtn" data-fa="نمایش آب‌وهوا" data-en="Show weather"></button></div><div class="status" id="wxStatus"></div><div class="result-box" id="wxResult"></div>',false,"weather هوا دما شهر"),
+card("weather","daily","☀️ آب‌وهوا و پیش‌بینی ساعتی","☀️ Weather & Hourly Forecast","آب‌وهوای فعلی و نمودار دمای 24 ساعت آینده هر شهر رو نشون می‌ده.","Shows current weather and a 24-hour temperature chart for any city.",
+ '<label data-fa="شهر" data-en="City"></label><input id="wxCity" dir="auto" data-fa-ph="مثلاً تهران" data-en-ph="e.g. Tehran"><div class="actions"><button id="wxBtn" data-fa="نمایش آب‌وهوا" data-en="Show weather"></button></div><div class="status" id="wxStatus"></div><div class="result-box" id="wxResult"></div><div class="wx-chart" id="wxChart"></div>',false,"weather hourly forecast chart هوا دما شهر ساعتی نمودار پیش بینی"),
 card("translate","daily","🌐 مترجم","🌐 Translator","ترجمه سریع بین فارسی، انگلیسی، روسی و ژاپنی.","Quick translation between Persian, English, Russian and Japanese.",
  '<label data-fa="متن" data-en="Text"></label><textarea id="trInput" dir="auto" style="min-height:80px"></textarea>'+
  '<div class="row2"><div><label data-fa="از زبان" data-en="From"></label><select id="trFrom"><option value="fa" selected data-fa="فارسی" data-en="Persian"></option><option value="en" data-fa="انگلیسی" data-en="English"></option><option value="ru" data-fa="روسی" data-en="Russian"></option><option value="ja" data-fa="ژاپنی" data-en="Japanese"></option></select></div><div><label data-fa="به زبان" data-en="To"></label><select id="trTo"><option value="fa" data-fa="فارسی" data-en="Persian"></option><option value="en" selected data-fa="انگلیسی" data-en="English"></option><option value="ru" data-fa="روسی" data-en="Russian"></option><option value="ja" data-fa="ژاپنی" data-en="Japanese"></option></select></div></div><div class="actions"><button id="trBtn" data-fa="ترجمه کن" data-en="Translate"></button></div>'+
  '<div class="status" id="trStatus"></div><label data-fa="ترجمه" data-en="Translation"></label><textarea id="trOutput" dir="auto" readonly style="min-height:80px"></textarea>',false,"translate ترجمه زبان روسی ژاپنی russian japanese"),
+card("sitecheck","web","🌍 وضعیت چند سایت","🌍 Multi-Site Status","چند سایت رو هم‌زمان چک می‌کنه که بالا هستن یا نه و زمان پاسخ هرکدوم رو نشون می‌ده.","Checks several sites at once and shows whether each is up, with response time.",
+ '<label data-fa="سایت‌ها (هر خط یکی)" data-en="Sites (one per line)"></label><textarea id="siteInput" class="ltr" spellcheck="false" style="min-height:110px">https://www.google.com\nhttps://github.com\nhttps://www.youtube.com\nhttps://fa.wikipedia.org\nhttps://www.aparat.com</textarea>'+
+ '<div class="actions"><button id="siteBtn" data-fa="بررسی همه 🌍" data-en="Check all 🌍"></button></div><div class="status" id="siteStatus"></div><div class="result-box" id="siteResult"></div>'+
+ '<p class="hint" data-fa="به‌خاطر محدودیت CORS مرورگر، کد وضعیت HTTP سایت‌ها دیده نمی‌شه؛ فقط معلوم می‌شه سایت در دسترس هست یا نه (پاسخ opaque یعنی بالاست ✅). سایت http روی صفحه https ممکنه توسط مرورگر بلاک بشه." data-en="Due to browser CORS limits, HTTP status codes are not visible; this only shows whether a site is reachable (an opaque response means it is up ✅). An http site on an https page may be blocked by the browser."></p>',false,"site status up down وضعیت سایت بالا پایین آپتایم"),
 card("short","web","🔗 کوتاه‌کننده لینک","🔗 Link Shortener","لینک بلند رو کوتاه و قابل اشتراک می‌کنه.","Shortens long links for easy sharing.",
  '<label data-fa="لینک بلند" data-en="Long link"></label><input id="shInput" class="ltr" placeholder="https://example.com/very/long/link" spellcheck="false"><div class="actions"><button id="shBtn" data-fa="کوتاه کن" data-en="Shorten"></button></div><div class="status" id="shStatus"></div><div class="result-box" id="shResult"></div>',false,"short link لینک کوتاه"),
 card("breach","web","🔐 بررسی لو رفتن رمز عبور","🔐 Password Breach Check","چک می‌کنه رمزت توی نشت‌های اطلاعاتی لو رفته یا نه؛ خود رمز هیچ‌جا ارسال نمی‌شه.","Checks if your password appeared in data breaches; the password itself is never sent.",
@@ -300,7 +400,7 @@ function render(){
 }
 function applyLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="fa"?"rtl":"ltr";
- document.title=LANG==="fa"?"FM Panel Online v1 — پنل آنلاین Miadfm":"FM Panel Online v1 — Miadfm Online Panel";
+ document.title=LANG==="fa"?"FM Panel Online v2 — پنل آنلاین Miadfm":"FM Panel Online v2 — Miadfm Online Panel";
  $("langBtn").textContent=LANG==="fa"?"EN":"FA";
  document.querySelectorAll("[data-fa]").forEach(el=>{el.textContent=LANG==="fa"?el.dataset.fa:el.dataset.en});
  document.querySelectorAll("[data-fa-ph]").forEach(el=>{el.placeholder=LANG==="fa"?el.dataset.faPh:el.dataset.enPh});
@@ -384,12 +484,20 @@ function wire(){
  };
  if($("goldBtn"))$("goldBtn").onclick=()=>run("goldBtn","goldStatus",async()=>{
   const data=await getRates();fillFxOptions(data);
-  let usd=data.rates.USD||null,gold=data.gold;const srcs=[data.source];
+  let usd=data.rates.USD||null,gold=data.gold;const srcs=[data.source];const ex=data.extras||{};
   if(!gold&&usd){try{const c=await fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd");gold=c["pax-gold"].usd/31.1035*0.75*usd;if(gold)srcs.push("CoinGecko (PAXG)")}catch(e){}}
   if(!usd)throw new Error("no price");
+  let tether=ex.tether||null;
+  if(!tether){try{const c=await fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=usd&include_24hr_change=true");
+   if(c.tether&&c.tether.usd){tether={price:c.tether.usd*usd,changePct:c.tether.usd_24h_change==null?null:c.tether.usd_24h_change};srcs.push("CoinGecko (USDT)")}}catch(e){}}
+  const line=(fa,en,item,fallback)=>[LANG==="fa"?fa:en,item?fmtPrice(item.price,0)+fmtChange(item.changePct):(fallback!=null?fmtPrice(fallback,0):"—")];
   rows("goldResult",[
-   [LANG==="fa"?"💵 دلار (تومان)":"💵 USD (Toman)",fmtPrice(usd,0)],
-   [LANG==="fa"?"🥇 طلای 18 عیار (تومان)":"🥇 18k gold (Toman)",gold?fmtPrice(gold,0):"—"],
+   line("💵 دلار (تومان)","💵 USD (Toman)",ex.usd,usd),
+   line("🥇 طلای 18 عیار (تومان)","🥇 18k gold (Toman)",ex.gold,gold),
+   line("🪙 سکه امامی (تومان)","🪙 Emami coin (Toman)",ex.sekee),
+   line("🪙 نیم‌سکه (تومان)","🪙 Half coin (Toman)",ex.nim),
+   line("🪙 ربع‌سکه (تومان)","🪙 Quarter coin (Toman)",ex.rob),
+   line("₮ تتر (تومان)","₮ Tether (Toman)",tether),
    [LANG==="fa"?"منبع قیمت":"Price source",srcs.join(" + "),true],
   ]);setStatus("goldStatus","✅","success");
  });
@@ -420,7 +528,7 @@ function wire(){
   const g=await fetchJSON("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language="+(LANG==="fa"?"fa":"en"));
   if(!g.results||!g.results.length)throw new Error("city");
   const p=g.results[0];
-  const w=await fetchJSON("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto");
+  const w=await fetchJSON("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&forecast_days=2&timezone=auto");
   const c=w.current||{};
   const codes={0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌦️",61:"🌧️",63:"🌧️",65:"🌧️",71:"🌨️",73:"🌨️",75:"🌨️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️",96:"⛈️",99:"⛈️"};
   rows("wxResult",[
@@ -429,7 +537,32 @@ function wire(){
    [LANG==="fa"?"حس واقعی":"Feels like",fmt(c.apparent_temperature,1)+" °C"],
    [LANG==="fa"?"رطوبت":"Humidity",fmt(c.relative_humidity_2m,0)+" %"],
    [LANG==="fa"?"باد":"Wind",fmt(c.wind_speed_10m,1)+" km/h"],
-  ]);setStatus("wxStatus","✅","success");
+  ]);
+  const series=hourlySeries(w.hourly,c.time);
+  const chartEl=$("wxChart");
+  if(chartEl&&series.length>1){
+   const W=640,H=190,PAD=26;
+   const pts=chartPoints(series.map(p=>p.temp),W,H-24,PAD);
+   const line=pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+   const area=PAD+","+(H-24-PAD)+" "+line+" "+(W-PAD)+","+(H-24-PAD);
+   let svg='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="hourly temperature chart">';
+   series.forEach((p,i)=>{if(p.rain!=null&&p.rain>0){const bh=Math.max(2,p.rain/100*44);svg+='<rect class="wx-rain" x="'+(pts[i][0]-5).toFixed(1)+'" y="'+(H-24-PAD-bh).toFixed(1)+'" width="10" height="'+bh.toFixed(1)+'" rx="2"><title>'+p.time+" · "+fmt(p.rain,0)+'%</title></rect>'}});
+   svg+='<polygon class="wx-area" points="'+area+'"/><polyline class="wx-line" points="'+line+'"/>';
+   series.forEach((p,i)=>{
+    svg+='<circle class="wx-dot" cx="'+pts[i][0].toFixed(1)+'" cy="'+pts[i][1].toFixed(1)+'" r="3"><title>'+p.time+" · "+fmt(p.temp,1)+" °C"+(p.rain!=null?" · 🌧 "+fmt(p.rain,0)+"%":"")+"</title></circle>";
+    if(i%4===0||i===series.length-1){
+     svg+='<text class="wx-tlabel" x="'+pts[i][0].toFixed(1)+'" y="'+Math.max(12,pts[i][1]-9).toFixed(1)+'" text-anchor="middle">'+fmt(p.temp,0)+"°</text>";
+     svg+='<text x="'+pts[i][0].toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+p.time+"</text>";
+    }});
+   svg+="</svg>";
+   const temps=series.map(p=>p.temp),rains=series.map(p=>p.rain).filter(x=>x!=null);
+   chartEl.innerHTML=svg+'<p class="hint" style="text-align:center;margin:2px 0 8px">'+
+    (LANG==="fa"?"دمای 24 ساعت آینده · کمینه ":"Next 24h temp · min ")+fmt(Math.min.apply(null,temps),1)+"°C"+
+    (LANG==="fa"?" · بیشینه ":" · max ")+fmt(Math.max.apply(null,temps),1)+"°C"+
+    (rains.length?(LANG==="fa"?" · بیشترین احتمال بارش ":" · max rain chance ")+fmt(Math.max.apply(null,rains),0)+"%":"")+"</p>";
+   chartEl.classList.add("show");
+  }else if(chartEl){chartEl.classList.remove("show");chartEl.innerHTML=""}
+  setStatus("wxStatus","✅","success");
  });
  if($("trBtn"))$("trBtn").onclick=()=>run("trBtn","trStatus",async()=>{
   const q=$("trInput").value.trim();if(!q)throw new Error("empty");
@@ -469,6 +602,119 @@ function wire(){
   if(count>0){rows("brResult",[[LANG==="fa"?"⚠️ نتیجه":"⚠️ Result",(LANG==="fa"?"این رمز ":"Seen ")+fmt(count,0)+(LANG==="fa"?" بار در نشت‌ها دیده شده؛ عوضش کن!":" times in breaches; change it!"),true]]);setStatus("brStatus","⚠️","error")}
   else{rows("brResult",[[LANG==="fa"?"✅ نتیجه":"✅ Result",LANG==="fa"?"در نشت‌های شناخته‌شده پیدا نشد":"Not found in known breaches",true]]);setStatus("brStatus","✅","success")}
  });
+ if($("leakBtn"))$("leakBtn").onclick=()=>run("leakBtn","leakStatus",async()=>{
+  const fa=LANG==="fa";
+  let publicIp=null;
+  try{const d=await fetchJSON("https://ipapi.co/json/",8000);publicIp=d&&d.ip}catch(e){}
+  if(!publicIp){try{publicIp=(await fetchJSON("https://api.ipify.org?format=json",8000)).ip}catch(e){}}
+  if(!publicIp){try{const d=await fetchJSON("https://ipwho.is/",8000);publicIp=d&&d.ip}catch(e){}}
+  if(!publicIp){try{publicIp=(await fetchJSON("https://api64.ipify.org?format=json",8000)).ip}catch(e){}}
+  if(!publicIp){try{const txt=(await fetchText("https://icanhazip.com/",8000)).trim();if(/^[0-9a-fA-F:.]+$/.test(txt))publicIp=txt}catch(e){}}
+  const candidates=[];
+  if(window.RTCPeerConnection){
+   await new Promise(resolve=>{
+    let pc;try{pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]})}catch(e){resolve();return}
+    const done=()=>{try{pc.close()}catch(e){}resolve()};
+    const timer=setTimeout(done,4000);
+    pc.onicecandidate=e=>{
+     if(e.candidate){const parsed=parseIceCandidate(e.candidate.candidate);if(parsed)candidates.push(parsed)}
+     else{clearTimeout(timer);done()}
+    };
+    pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==="complete"){clearTimeout(timer);done()}};
+    try{pc.createDataChannel("fm-leak-test");
+     pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>{clearTimeout(timer);done()});
+    }catch(e){clearTimeout(timer);done()}
+   });
+  }
+  const uniq=a=>[...new Set(a)];
+  const srflx=uniq(candidates.filter(c=>c.type==="srflx"&&c.public).map(c=>c.address));
+  const hostPub=uniq(candidates.filter(c=>c.type!=="srflx"&&c.public).map(c=>c.address));
+  const locals=uniq(candidates.filter(c=>c.private).map(c=>c.address));
+  const mdns=uniq(candidates.filter(c=>c.mdns).map(c=>c.address));
+  const verdict=leakVerdict(publicIp,candidates);
+  const verdictText={
+   leak:fa?"⚠️ احتمال نشت! آی‌پی عمومی WebRTC با آی‌پی فعلی یکی نیست":"⚠️ Possible leak! WebRTC public IP differs from your current IP",
+   match:fa?"✅ نشتی دیده نشد؛ آی‌پی WebRTC با آی‌پی فعلی یکیه":"✅ No leak seen; WebRTC IP matches your current IP",
+   none:fa?"✅ مرورگر آی‌پی عمومی از WebRTC نشون نداد":"✅ Browser exposed no public IP via WebRTC",
+   unknown:fa?"نتیجه قطعی نیست؛ آی‌پی عمومی فعلی گرفته نشد":"Inconclusive; current public IP could not be fetched"
+  }[verdict];
+  let doh=null;
+  try{const r=await fetch("https://cloudflare-dns.com/dns-query?name=example.com&type=A",{headers:{accept:"application/dns-json"}});doh=r.ok}catch(e){doh=false}
+  if(!doh){try{const r=await fetch("https://dns.google/resolve?name=example.com&type=A",{headers:{accept:"application/dns-json"}});doh=r.ok}catch(e){doh=false}}
+  const conn=navigator.connection||{};
+  const connInfo=[conn.effectiveType,conn.downlink!=null?conn.downlink+" Mbps":null,conn.rtt!=null?"RTT "+conn.rtt+" ms":null].filter(Boolean).join(" · ");
+  rows("leakResult",[
+   [fa?"آی‌پی عمومی فعلی":"Current public IP",publicIp||"—"],
+   [fa?"آی‌پی عمومی WebRTC (srflx)":"WebRTC public IP (srflx)",srflx.join(", ")||"—"],
+   [fa?"آی‌پی عمومی دیگه (host)":"Other public IP (host)",hostPub.join(", ")||"—"],
+   [fa?"آی‌پی داخلی شبکه":"Local network IP",locals.join(", ")||(mdns.length?(fa?"پنهان با mDNS ✅":"Hidden via mDNS ✅"):"—")],
+   [fa?"نتیجه WebRTC":"WebRTC verdict",verdictText,true],
+   [fa?"دسترسی به سرور DNS-over-HTTPS":"DNS-over-HTTPS endpoint reachable",doh==null?"—":doh?(fa?"بله":"Yes"):(fa?"نه":"No"),true],
+   [fa?"اطلاعات اتصال مرورگر":"Browser connection info",connInfo||"—"],
+   [fa?"محدودیت DNS":"DNS limitation",fa?"مرورگر سرور DNS سیستم رو نمی‌بینه؛ نشت DNS از اینجا قابل تشخیص نیست":"The browser cannot see the system DNS resolver; DNS leaks cannot be detected here",true],
+  ]);
+  setStatus("leakStatus",verdict==="leak"?"⚠️":"✅",verdict==="leak"?"error":"success");
+ });
+ if($("wpBtn"))$("wpBtn").onclick=()=>run("wpBtn","wpStatus",async()=>{
+  const fa=LANG==="fa";
+  const servers=[
+   {fa:"🇮🇷 تهران (آپارات)",en:"🇮🇷 Tehran (Aparat)",url:"https://www.aparat.com/favicon.ico"},
+   {fa:"🇦🇪 دبی (اتصالات)",en:"🇦🇪 Dubai (Etisalat)",url:"https://www.etisalat.ae/favicon.ico"},
+   {fa:"🇩🇪 فرانکفورت (هتزنر)",en:"🇩🇪 Frankfurt (Hetzner)",url:"https://www.hetzner.com/favicon.ico"},
+   {fa:"🇬🇧 لندن (BBC)",en:"🇬🇧 London (BBC)",url:"https://www.bbc.co.uk/favicon.ico"},
+   {fa:"🇺🇸 نیویورک (NYTimes)",en:"🇺🇸 New York (NYTimes)",url:"https://www.nytimes.com/favicon.ico"},
+   {fa:"🇺🇸 آمریکا (گوگل)",en:"🇺🇸 USA (Google)",url:"https://www.google.com/favicon.ico"},
+   {fa:"🇸🇬 سنگاپور (سینگ‌تل)",en:"🇸🇬 Singapore (Singtel)",url:"https://www.singtel.com/favicon.ico"},
+   {fa:"🇯🇵 توکیو (یاهو ژاپن)",en:"🇯🇵 Tokyo (Yahoo Japan)",url:"https://www.yahoo.co.jp/favicon.ico"}
+  ];
+  const results=await Promise.all(servers.map(async srv=>{
+   const times=[];
+   for(let round=0;round<3;round++){
+    const t0=performance.now();
+    try{
+     const c=new AbortController();const to=setTimeout(()=>c.abort(),6000);
+     await fetch(srv.url+"?r="+Math.random(),{mode:"no-cors",cache:"no-store",signal:c.signal});
+     clearTimeout(to);times.push(performance.now()-t0);
+    }catch(e){}
+   }
+   return{name:fa?srv.fa:srv.en,times,med:median(times),min:times.length?Math.min.apply(null,times):null};
+  }));
+  const ranked=results.filter(r=>r.med!=null).sort((a,b)=>a.med-b.med);
+  const failed=results.filter(r=>r.med==null);
+  if(!ranked.length)throw new Error("world ping failed");
+  const medals=["🥇","🥈","🥉"];
+  const el=$("wpResult");
+  el.innerHTML=ranked.map((r,i)=>'<div class="result-line"><span>'+(medals[i]||(i+1)+".")+" "+esc(r.name)+'</span><span class="v">'+Math.round(r.med)+" ms"+(fa?" (کمینه ":" (min ")+Math.round(r.min)+" ms)</span></div>").join("")+
+   failed.map(r=>'<div class="result-line"><span>'+esc(r.name)+'</span><span class="v">— '+(fa?"جواب نداد":"no reply")+"</span></div>").join("");
+  el.classList.add("show");
+  setStatus("wpStatus","✅ "+(fa?"سریع‌ترین: ":"Fastest: ")+ranked[0].name+" · "+Math.round(ranked[0].med)+" ms","success");
+ });
+ if($("siteBtn"))$("siteBtn").onclick=()=>run("siteBtn","siteStatus",async()=>{
+  const fa=LANG==="fa";
+  const urls=$("siteInput").value.split(/\r?\n/).map(normalizeSiteUrl).filter(Boolean).slice(0,12);
+  if(!urls.length)throw new Error("empty");
+  const results=await Promise.all(urls.map(async url=>{
+   const t0=performance.now();
+   try{
+    const c=new AbortController();const to=setTimeout(()=>c.abort(),8000);
+    const r=await fetch(url,{mode:"no-cors",cache:"no-store",signal:c.signal});
+    clearTimeout(to);
+    return{url,state:classifySiteCheck({kind:"response",status:r.status,type:r.type}),ms:performance.now()-t0};
+   }catch(e){
+    return{url,state:classifySiteCheck({kind:"error",name:e&&e.name}),ms:performance.now()-t0};
+   }
+  }));
+  const el=$("siteResult");
+  el.innerHTML=results.map(r=>{
+   const host=(()=>{try{return new URL(r.url).hostname}catch(e){return r.url}})();
+   const badge=r.state==="up"?'🟢 '+(fa?"بالاست":"Up"):r.state==="timeout"?'🟡 '+(fa?"تایم‌اوت":"Timeout"):'🔴 '+(fa?"در دسترس نیست":"Unreachable");
+   return'<div class="result-line"><span class="v" style="text-align:start">'+esc(host)+'</span><span>'+badge+" · "+Math.round(r.ms)+" ms</span></div>";
+  }).join("");
+  el.classList.add("show");
+  const up=results.filter(r=>r.state==="up").length;
+  setStatus("siteStatus","✅ "+up+"/"+results.length+" "+(fa?"سایت بالا هستن":"sites are up"),up?"success":"error");
+ });
+
  wireCF();
 }
 async function sha1Hex(str){
@@ -574,6 +820,96 @@ function wireCF(){
 render();applyLang();applyTheme(localStorage.getItem("fmo-theme")==="light");wire();
 
 </script>
+
+
+  <!-- About menu: version, star, repo (bilingual, follows panel language) -->
+  <style>
+    #fmAboutBtn{position:fixed;top:16px;inset-inline-start:68px;z-index:60;width:42px;height:42px;padding:0;
+      border-radius:50%;background:var(--panel-2,#1e293b);border:1px solid var(--border,#334155);
+      color:var(--text,#e5e7eb);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;
+      box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      transition:transform .15s ease,background .15s ease}
+    #fmAboutBtn:hover{background:var(--primary,#8b5cf6);color:#fff;transform:scale(1.06)}
+    #fmAboutBtn:active{transform:scale(.96)}
+    #fmAboutCard{position:fixed;top:66px;inset-inline-start:16px;z-index:60;width:min(320px,calc(100vw - 32px));
+      background:var(--panel,#172033);border:1px solid var(--border,#334155);border-radius:18px;
+      padding:18px;color:var(--text,#e5e7eb);box-shadow:0 24px 60px rgba(0,0,0,.45);
+      opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;
+      transition:opacity .18s ease,transform .18s ease;font-family:inherit}
+    #fmAboutCard.fm-open{opacity:1;transform:none;pointer-events:auto}
+    #fmAboutCard h3{margin:0 0 4px;font-size:17px}
+    #fmAboutCard .fm-about-sub{margin:0 0 12px;color:var(--muted,#94a3b8);font-size:13px;line-height:1.9}
+    #fmAboutCard .fm-about-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+      border-top:1px solid var(--border,#334155);font-size:13.5px}
+    #fmAboutCard .fm-about-row span:first-child{color:var(--muted,#94a3b8)}
+    #fmAboutCard .fm-about-links{display:grid;gap:8px;margin-top:14px}
+    #fmAboutCard .fm-about-links a{display:block;text-align:center;padding:10px 14px;border-radius:999px;
+      border:1px solid var(--primary,#8b5cf6);background:rgba(139,92,246,.12);color:var(--text,#e5e7eb);
+      text-decoration:none;font-size:13.5px;line-height:1.9;transition:transform .15s ease,background .15s ease}
+    #fmAboutCard .fm-about-links a:hover{background:rgba(139,92,246,.25);transform:translateY(-1px)}
+    #fmAboutCard .fm-about-links a.fm-about-star{background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+      color:#fff;font-weight:700;border:0}
+    @media (prefers-reduced-motion:reduce){#fmAboutBtn,#fmAboutCard{transition:none}}
+  </style>
+  <button id="fmAboutBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="About">ℹ️</button>
+  <div id="fmAboutCard" role="dialog" aria-label="About"></div>
+  <script>
+    (function () {
+      var btn = document.getElementById("fmAboutBtn");
+      var card = document.getElementById("fmAboutCard");
+      if (!btn || !card) return;
+      var TEXT = {
+        fa: {
+          label: "درباره پنل", title: "🌐 FM Panel Online",
+          sub: "پنل ابزارهای آنلاین در یک فایل HTML؛ شبکه، بازار، روزمره و وب.",
+          version: "نسخه", tools: "ابزارها", author: "سازنده",
+          star: "⭐ استار در گیت‌هاب", repo: "📦 مخزن پروژه در گیت‌هاب",
+          sister: "🔐 پنل آفلاین FM"
+        },
+        en: {
+          label: "About this panel", title: "🌐 FM Panel Online",
+          sub: "Online tools panel in a single HTML file; network, market, daily & web.",
+          version: "Version", tools: "Tools", author: "Made by",
+          star: "⭐ Star on GitHub", repo: "📦 Project repository on GitHub",
+          sister: "🔐 FM Panel Offline"
+        }
+      };
+      function isEn() { return document.documentElement.lang === "en"; }
+      function render() {
+        var t = TEXT[isEn() ? "en" : "fa"];
+        btn.setAttribute("aria-label", t.label);
+        card.setAttribute("aria-label", t.label);
+        card.innerHTML =
+          "<h3>" + t.title + "</h3>" +
+          "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v2</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>15</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
+          "<div class=\"fm-about-links\">" +
+          "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-Online\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
+          "<a href=\"https://github.com/Miadfm/FM-Online\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.repo + "</a>" +
+          "<a href=\"https://miadfm.github.io/FM-panel/\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.sister + "</a>" +
+          "</div>";
+      }
+      function setOpen(open) {
+        card.classList.toggle("fm-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        render();
+        setOpen(!card.classList.contains("fm-open"));
+      });
+      card.addEventListener("click", function (e) { e.stopPropagation(); });
+      document.addEventListener("click", function () { setOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+      try {
+        new MutationObserver(render)
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      } catch (e) {}
+      render();
+    })();
+  </script>
 
   <!-- PWA: install button + service worker (no-op when opened as a local file) -->
   <style>
@@ -681,6 +1017,10 @@ render();applyLang();applyTheme(localStorage.getItem("fmo-theme")==="light");wir
       new MutationObserver(renderText).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
       function showBtn() { if (!installed && /^https?:$/.test(location.protocol)) { renderText(); btn.style.display = "inline-flex"; } }
+      try {
+        new MutationObserver(function () { renderText(); })
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      } catch (e) {}
       showBtn();
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
