@@ -66,26 +66,6 @@ body.light .status.error{color:#b91c1c}
 .result-line .v.fa{direction:rtl;font-family:inherit;text-align:right;word-break:normal;overflow-wrap:break-word;line-height:1.9}
 .hint{color:var(--muted);font-size:13px;line-height:1.8;margin-top:10px}
 footer{text-align:center;margin-top:22px;color:var(--muted);font-size:13px;line-height:2}
-    .fm-star {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 8px 18px;
-      border: 1px solid var(--primary, #8b5cf6);
-      border-radius: 999px;
-      background: rgba(139, 92, 246, .12);
-      color: var(--text, #e5e7eb);
-      text-decoration: none;
-      font-size: 13px;
-      line-height: 1.9;
-      transition: transform .15s ease, background .15s ease;
-    }
-
-    .fm-star:hover {
-      transform: translateY(-2px);
-      background: rgba(139, 92, 246, .25);
-    }
-
-    .fm-star:active { transform: scale(.97); }
 
 .page-nav{display:flex;gap:8px;margin:22px 0 16px;padding:6px;overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:rgba(15,23,42,.78);scrollbar-width:thin;position:sticky;top:10px;z-index:30;backdrop-filter:blur(8px)}
 .nav-tab{flex:1 0 104px;background:transparent;color:var(--muted);white-space:nowrap}
@@ -142,7 +122,7 @@ summary{cursor:pointer;padding:8px 0;font-weight:bold;color:var(--accent)}
 .wx-chart .wx-tlabel{fill:var(--accent);font-weight:700}
 .up{color:#22c55e}.down{color:#ef4444}
 body.light .up{color:#15803d}body.light .down{color:#b91c1c}
-@media(max-width:760px){body{padding:14px}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.row2,.row3{grid-template-columns:1fr}.nav-tab{flex-basis:92px}header{padding:0 46px}.speed-grid{grid-template-columns:repeat(2,1fr);gap:8px}.speed-cell .n{font-size:19px}}
+@media(max-width:760px){body{padding:14px}header{padding:54px 4px 0}h1{font-size:26px}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.row2,.row3{grid-template-columns:1fr}.nav-tab{flex-basis:92px}header{padding:54px 4px 0}.speed-grid{grid-template-columns:repeat(2,1fr);gap:8px}.speed-cell .n{font-size:19px}}
 </style>
 </head>
 <body>
@@ -152,7 +132,7 @@ body.light .up{color:#15803d}body.light .down{color:#b91c1c}
 <header>
 <h1>🌐 FM Panel Online</h1>
 <p data-fa="پنل ابزارهای آنلاین Miadfm — شبکه، بازار، روزمره و وب، همه در یک فایل" data-en="Miadfm online tools panel — network, market, daily & web, all in one file"></p>
-<div class="tool-search"><input id="searchInput" dir="auto" data-fa-ph="🔎 جستجوی ابزار… مثلاً سرعت، دلار، آب‌وهوا" data-en-ph="🔎 Search tools… e.g. speed, dollar, weather" /></div>
+<div class="tool-search"><input id="searchInput" dir="auto" data-fa-ph="🔎 جستجوی ابزار…" data-en-ph="🔎 Search tools…" /></div>
 </header>
 <nav class="page-nav" id="pageNav"></nav>
 <main id="pages"></main>
@@ -164,19 +144,21 @@ body.light .up{color:#15803d}body.light .down{color:#b91c1c}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let LANG=localStorage.getItem("fmo-language")||"fa";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let LANG=store.get("fmo-language")==="en"?"en":"fa";
 const T={
  loading:{fa:"در حال دریافت…",en:"Loading…"},
  err:{fa:"نشد 😅 اینترنت یا سرویس مقصد جواب نداد؛ دوباره امتحان کن.",en:"Failed 😅 Network or the service did not respond; try again."},
  copy:{fa:"کپی",en:"Copy"},copied:{fa:"کپی شد ✅",en:"Copied ✅"},
  run:{fa:"اجرا",en:"Run"},refresh:{fa:"دریافت",en:"Fetch"},
  enterVal:{fa:"اول مقدار رو وارد کن 🙂",en:"Enter a value first 🙂"},
+ invalid:{fa:"مقدار واردشده درست نیست 🙂 یه بار دیگه چک کن.",en:"That value does not look right 🙂 Please check it."},
 };
 const t=k=>(T[k]&&T[k][LANG])||k;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function fetchJSON(url,ms){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms||15000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
 async function fetchText(url,ms){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms||15000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.text()}finally{clearTimeout(to)}}
-const PROXIES=[u=>u,u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u),u=>"https://thingproxy.freeboard.io/fetch/"+u];
+const PROXIES=[u=>u,u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
 async function fetchViaProxies(url,ms){let last;for(const p of PROXIES){try{const txt=await fetchText(p(url),ms||12000);if(txt&&txt.trim())return txt}catch(e){last=e}}throw last||new Error("fetch failed")}
 function setStatus(id,msg,cls){const el=$(id);if(!el)return;el.className="status"+(cls?" "+cls:"");el.innerHTML=msg||""}
 function busy(id,on){const el=$(id);if(el)el.disabled=!!on}
@@ -197,9 +179,10 @@ window.FMOnlineTest={fmt,fmtPrice,rialToToman,rateSpeed,rateDown,rateUp,ratePing
 function median(arr){const a=arr.filter(x=>isFinite(x)).slice().sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function isPrivateIp(ip){
  if(/^\d+\.\d+\.\d+\.\d+$/.test(ip)){const p=ip.split(".").map(Number);
-  return p[0]===10||p[0]===127||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||(p[0]===169&&p[1]===254)||p[0]===0}
+  return p[0]===10||p[0]===127||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||(p[0]===169&&p[1]===254)||(p[0]===100&&p[1]>=64&&p[1]<=127)||(p[0]===198&&(p[1]===18||p[1]===19))||p[0]===0}
  const v=String(ip).toLowerCase();
- return v==="::1"||v.startsWith("fe80:")||v.startsWith("fc")||v.startsWith("fd");
+ if(v.startsWith("::ffff:"))return isPrivateIp(v.slice(7));
+ return v==="::1"||v==="::"||v.startsWith("fe8")||v.startsWith("fe9")||v.startsWith("fea")||v.startsWith("feb")||v.startsWith("fc")||v.startsWith("fd");
 }
 function parseIceCandidate(cand){
  const m=String(cand||"").match(/candidate:\S+\s+\d+\s+\S+\s+\d+\s+(\S+)\s+\d+\s+typ\s+(\w+)/i);
@@ -390,13 +373,21 @@ card("breach","web","🔐 بررسی لو رفتن رمز عبور","🔐 Passwo
  '<label data-fa="رمز عبور" data-en="Password"></label><input id="brInput" class="ltr" type="password" autocomplete="off"><div class="actions"><button id="brBtn" data-fa="بررسی کن" data-en="Check"></button></div><div class="status" id="brStatus"></div><div class="result-box" id="brResult"></div><p class="hint" data-fa="فقط 5 حرف اول هش SHA-1 رمز ارسال می‌شه (روش k-anonymity)؛ خود رمز از دستگاهت بیرون نمی‌ره 🔒" data-en="Only the first 5 chars of the SHA-1 hash are sent (k-anonymity); your password never leaves your device 🔒"></p>',false,"password breach hibp رمز لو رفته")
 
 ];
-let favorites=[];try{favorites=JSON.parse(localStorage.getItem("fmo-favorites")||"[]")}catch(e){}
+let favorites=[];try{favorites=JSON.parse(store.get("fmo-favorites")||"[]")}catch(e){}
 let activeSection="network";
 function render(){
  $("pageNav").innerHTML=SECTIONS.map(s=>'<button class="nav-tab'+(s.id===activeSection?" active":"")+'" data-sec="'+s.id+'" data-fa="'+esc(s.fa)+'" data-en="'+esc(s.en)+'"></button>').join("");
  $("pages").innerHTML=SECTIONS.map(s=>'<div class="tool-page'+(s.id===activeSection?" active":"")+'" data-page="'+s.id+'"><div class="page-heading"><h2 data-fa="'+esc(s.fa)+'" data-en="'+esc(s.en)+'"></h2><p data-fa="'+esc(s.dFa)+'" data-en="'+esc(s.dEn)+'"></p></div><div class="grid">'+CARDS.filter(c=>c.sec===s.id).map(c=>c.html).join("")+'</div></div>').join("");
- document.querySelectorAll(".nav-tab").forEach(b=>b.onclick=()=>{activeSection=b.dataset.sec;$("searchInput").value="";render();applyLang();wire();window.scrollTo({top:0,behavior:"smooth"})});
- document.querySelectorAll("[data-fav]").forEach(b=>{const on=favorites.includes(b.dataset.fav);b.textContent=on?"★":"☆";b.classList.toggle("on",on);b.onclick=()=>{const id=b.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("fmo-favorites",JSON.stringify(favorites));render();applyLang();wire()}});
+ document.querySelectorAll(".nav-tab").forEach(b=>b.onclick=()=>showSection(b.dataset.sec));
+ document.querySelectorAll("[data-fav]").forEach(b=>{const on=favorites.includes(b.dataset.fav);b.textContent=on?"★":"☆";b.classList.toggle("on",on);b.onclick=()=>{const id=b.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];store.set("fmo-favorites",JSON.stringify(favorites));const now=favorites.includes(id);b.textContent=now?"★":"☆";b.classList.toggle("on",now)}});
+}
+function showSection(sec,keepScroll){
+ activeSection=sec;$("searchInput").value="";$("noResults").style.display="none";
+ document.querySelectorAll(".nav-tab").forEach(b=>b.classList.toggle("active",b.dataset.sec===sec));
+ document.querySelectorAll(".tool-page").forEach(p=>p.classList.toggle("active",p.dataset.page===sec));
+ document.querySelectorAll("[data-tool]").forEach(c=>c.style.display="");
+ document.querySelectorAll(".page-heading").forEach(h=>h.style.display="");
+ if(!keepScroll)window.scrollTo({top:0,behavior:"smooth"});
 }
 function applyLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="fa"?"rtl":"ltr";
@@ -404,20 +395,27 @@ function applyLang(){
  $("langBtn").textContent=LANG==="fa"?"EN":"FA";
  document.querySelectorAll("[data-fa]").forEach(el=>{el.textContent=LANG==="fa"?el.dataset.fa:el.dataset.en});
  document.querySelectorAll("[data-fa-ph]").forEach(el=>{el.placeholder=LANG==="fa"?el.dataset.faPh:el.dataset.enPh});
+ $("themeBtn").title=LANG==="fa"?"تم روشن/تیره":"Light/dark theme";
+ $("themeBtn").setAttribute("aria-label",$("themeBtn").title);
+ $("langBtn").setAttribute("aria-label",LANG==="fa"?"Switch to English":"تغییر به فارسی");
+ document.querySelectorAll("[data-fav]").forEach(b=>b.setAttribute("aria-label",LANG==="fa"?"علاقه‌مندی":"Favorite"));
+ if(tgjuCache)fillFxOptions(tgjuCache);
+ document.querySelectorAll(".speed-cell").forEach(cell=>{const m=[...cell.classList].find(x=>x.startsWith("rate-"));const r=cell.querySelector(".r");if(m&&r){const rating=m.slice(5);r.textContent=LANG==="fa"?{beast:"🔵 خفن",good:"🟢 خوب",fair:"🟡 متوسط",weak:"🔴 ضعیف"}[rating]:{beast:"🔵 Beast",good:"🟢 Good",fair:"🟡 Fair",weak:"🔴 Weak"}[rating]}});
 }
-$("langBtn").onclick=()=>{LANG=LANG==="fa"?"en":"fa";localStorage.setItem("fmo-language",LANG);applyLang()};
-function applyTheme(light){document.body.classList.toggle("light",light);$("themeBtn").textContent=light?"☀️":"🌙";localStorage.setItem("fmo-theme",light?"light":"dark")}
+$("langBtn").onclick=()=>{LANG=LANG==="fa"?"en":"fa";store.set("fmo-language",LANG);applyLang()};
+function applyTheme(light){document.body.classList.toggle("light",light);$("themeBtn").textContent=light?"☀️":"🌙";store.set("fmo-theme",light?"light":"dark")}
 $("themeBtn").onclick=()=>applyTheme(!document.body.classList.contains("light"));
 $("searchInput").addEventListener("input",e=>{
- const q=e.target.value.trim().toLowerCase();
- if(!q){render();applyLang();wire();$("noResults").style.display="none";return}
+ const norm=x=>String(x).toLowerCase().replace(/[\u200c\s]+/g,"");
+ const q=norm(e.target.value.trim());
+ if(!q){showSection(activeSection,true);return}
  document.querySelectorAll(".tool-page").forEach(p=>p.classList.add("active"));
  let found=0;
- document.querySelectorAll("[data-tool]").forEach(c=>{const hit=c.dataset.kw.includes(q);c.style.display=hit?"":"none";if(hit)found++});
+ document.querySelectorAll("[data-tool]").forEach(c=>{const hit=norm(c.dataset.kw).includes(q);c.style.display=hit?"":"none";if(hit)found++});
  document.querySelectorAll(".page-heading").forEach(h=>h.style.display="none");
  $("noResults").style.display=found?"none":"block";
 });
-async function run(btnId,statusId,fn){busy(btnId,true);setStatus(statusId,'<span class="spinner"></span>'+t("loading"));try{await fn();if($(statusId).innerHTML.includes("spinner"))setStatus(statusId,"")}catch(e){setStatus(statusId,t("err"),"error")}finally{busy(btnId,false)}}
+async function run(btnId,statusId,fn){busy(btnId,true);setStatus(statusId,'<span class="spinner"></span>'+t("loading"));try{await fn();if($(statusId).innerHTML.includes("spinner"))setStatus(statusId,"")}catch(e){const m=e&&e.message;setStatus(statusId,m==="empty"?t("enterVal"):(m==="invalid"||m==="amount"||m==="city")?t("invalid"):t("err"),"error")}finally{busy(btnId,false)}}
 function wire(){
  if($("ipBtn"))$("ipBtn").onclick=()=>run("ipBtn","ipStatus",async()=>{
   let d=null;
@@ -444,7 +442,9 @@ function wire(){
   if(!name)throw new Error("empty");
   const d=await fetchJSON("https://rdap.org/domain/"+encodeURIComponent(name));
   const ev={};(d.events||[]).forEach(e=>ev[e.eventAction]=e.eventDate);
-  const reg=(d.entities||[]).map(e=>e.handle).filter(Boolean)[0]||"—";
+  const regEnt=(d.entities||[]).find(e=>(e.roles||[]).includes("registrar"))||(d.entities||[])[0];
+  const regFn=regEnt&&regEnt.vcardArray&&regEnt.vcardArray[1]&&regEnt.vcardArray[1].find(x=>x[0]==="fn");
+  const reg=(regFn&&regFn[3])||(regEnt&&regEnt.handle)||"—";
   const ns=(d.nameservers||[]).map(n=>n.ldhName).join(", ")||"—";
   rows("domResult",[
    [LANG==="fa"?"دامنه":"Domain",d.ldhName||name],
@@ -470,10 +470,10 @@ function wire(){
    setSpeedCell("spLoss",jl.loss.toFixed(0),rateLoss(jl.loss));
    setP(30);
    setStatus("spStatus",'<span class="spinner"></span>'+(LANG==="fa"?"در حال سنجش دانلود…":"Measuring download…"));
-   let down=0;for(const size of[1000000,5000000,10000000]){const t0=performance.now();const r=await fetch("https://speed.cloudflare.com/__down?bytes="+size+"&r="+Math.random(),{cache:"no-store"});const buf=await r.arrayBuffer();const sec=(performance.now()-t0)/1000;down=Math.max(down,buf.byteLength/sec/1e6)}
+   let down=0;for(const size of[1000000,5000000,10000000]){const t0=performance.now();const r=await fetch("https://speed.cloudflare.com/__down?bytes="+size+"&r="+Math.random(),{cache:"no-store"});if(!r.ok)throw new Error("down");const buf=await r.arrayBuffer();const sec=(performance.now()-t0)/1000;down=Math.max(down,buf.byteLength/sec/1e6)}
    setSpeedCell("spDown",down.toFixed(2),rateDown(down));setP(65);
    setStatus("spStatus",'<span class="spinner"></span>'+(LANG==="fa"?"در حال سنجش آپلود…":"Measuring upload…"));
-   let up=0;for(const size of[1000000,5000000]){const payload=new Uint8Array(size);const t0=performance.now();await fetch("https://speed.cloudflare.com/__up",{method:"POST",body:payload,cache:"no-store"});const sec=(performance.now()-t0)/1000;up=Math.max(up,size/sec/1e6)}
+   let up=0;for(const size of[1000000,5000000]){const payload=new Uint8Array(size);const t0=performance.now();const ur=await fetch("https://speed.cloudflare.com/__up",{method:"POST",body:payload,cache:"no-store"});if(!ur.ok)throw new Error("up");const sec=(performance.now()-t0)/1000;up=Math.max(up,size/sec/1e6)}
    setSpeedCell("spUp",up.toFixed(2),rateUp(up));setP(90);
    let meta={};try{meta=await fetchJSON("https://speed.cloudflare.com/meta")}catch(e){}
    if(!meta.clientIp){try{meta.clientIp=(await fetchJSON("https://api.ipify.org?format=json")).ip}catch(e){}}
@@ -502,10 +502,10 @@ function wire(){
   ]);setStatus("goldStatus","✅","success");
  });
  if($("cryptoBtn"))$("cryptoBtn").onclick=()=>run("cryptoBtn","cryptoStatus",async()=>{
-  const ids="bitcoin,ethereum,tether,binancecoin,solana,toncoin,dogecoin";
+  const ids="bitcoin,ethereum,tether,binancecoin,solana,the-open-network,dogecoin";
   const d=await fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids="+ids+"&vs_currencies=usd&include_24hr_change=true");
-  const names={bitcoin:"₿ Bitcoin",ethereum:"Ξ Ethereum",tether:"₮ Tether",binancecoin:"BNB",solana:"◎ Solana",toncoin:"💎 Toncoin",dogecoin:"Ð Dogecoin"};
-  rows("cryptoResult",Object.keys(names).filter(k=>d[k]).map(k=>[names[k],"$"+fmtPrice(d[k].usd,d[k].usd<1?4:2)+"  ("+(d[k].usd_24h_change>=0?"▲":"▼")+Math.abs(d[k].usd_24h_change||0).toFixed(1)+"%)"]));
+  const names={bitcoin:"₿ Bitcoin",ethereum:"Ξ Ethereum",tether:"₮ Tether",binancecoin:"BNB",solana:"◎ Solana","the-open-network":"💎 Toncoin",dogecoin:"Ð Dogecoin"};
+  rows("cryptoResult",Object.keys(names).filter(k=>d[k]).map(k=>{const ch=d[k].usd_24h_change;return[names[k],"$"+fmtPrice(d[k].usd,d[k].usd<1?4:2)+(ch==null?"":"  ("+(ch>=0?"▲":"▼")+Math.abs(ch).toFixed(1)+"%)")]}));
   setStatus("cryptoStatus","✅","success");
  });
  if($("fxBtn"))$("fxBtn").onclick=()=>run("fxBtn","fxStatus",async()=>{
@@ -584,7 +584,7 @@ function wire(){
  });
  if($("shBtn"))$("shBtn").onclick=()=>run("shBtn","shStatus",async()=>{
   let url=$("shInput").value.trim();if(!url)throw new Error("empty");
-  if(!/^https?:\/\//i.test(url))url="https://"+url;
+  url=normalizeSiteUrl(url);if(!url)throw new Error("invalid");
   let short=null;
   try{const d=await fetchJSON("https://is.gd/create.php?format=json&url="+encodeURIComponent(url));short=d.shorturl}catch(e){}
   if(!short){const txt=await fetchViaProxies("https://tinyurl.com/api-create.php?url="+encodeURIComponent(url));if(/^https?:\/\//.test(txt.trim()))short=txt.trim()}
@@ -639,8 +639,9 @@ function wire(){
    unknown:fa?"نتیجه قطعی نیست؛ آی‌پی عمومی فعلی گرفته نشد":"Inconclusive; current public IP could not be fetched"
   }[verdict];
   let doh=null;
-  try{const r=await fetch("https://cloudflare-dns.com/dns-query?name=example.com&type=A",{headers:{accept:"application/dns-json"}});doh=r.ok}catch(e){doh=false}
-  if(!doh){try{const r=await fetch("https://dns.google/resolve?name=example.com&type=A",{headers:{accept:"application/dns-json"}});doh=r.ok}catch(e){doh=false}}
+  const dohTry=async u=>{const c=new AbortController();const to=setTimeout(()=>c.abort(),6000);try{const r=await fetch(u,{headers:{accept:"application/dns-json"},signal:c.signal});return r.ok}catch(e){return false}finally{clearTimeout(to)}};
+  doh=await dohTry("https://cloudflare-dns.com/dns-query?name=example.com&type=A");
+  if(!doh)doh=await dohTry("https://dns.google/resolve?name=example.com&type=A");
   const conn=navigator.connection||{};
   const connInfo=[conn.effectiveType,conn.downlink!=null?conn.downlink+" Mbps":null,conn.rtt!=null?"RTT "+conn.rtt+" ms":null].filter(Boolean).join(" · ");
   rows("leakResult",[
@@ -773,11 +774,14 @@ function cfProcessLink(raw,o){
 function cfApplyJson(node,o){if(Array.isArray(node)){node.forEach(n=>cfApplyJson(n,o));return}if(node&&typeof node==="object"){if(o.fm&&!("finalMask" in node))node.finalMask=o.fmValue;if(o.cs&&!("cipherSuites" in node))node.cipherSuites=CF_DEFAULT_CS;if(o.fp)node.fp=o.fpValue}}
 function cfParseObj(link){const m=link.match(CF_RE);if(!m)return null;const o={protocol:m[1].toLowerCase()};if(o.protocol==="vless")o.id=decodeURIComponent(m[2]);else o.password=decodeURIComponent(m[2]);const i=m[3].lastIndexOf(":");if(i>-1){o.address=m[3].slice(0,i);o.port=parseInt(m[3].slice(i+1),10)||null}else o.address=m[3];if(m[4])m[4].slice(1).split("&").forEach(kv=>{if(!kv)return;const j=kv.indexOf("=");try{o[decodeURIComponent(j===-1?kv:kv.slice(0,j))]=j===-1?"":decodeURIComponent(kv.slice(j+1))}catch(e){}});if(m[5]){try{o.remark=decodeURIComponent(m[5].slice(1))}catch(e){o.remark=m[5].slice(1)}}return o}
 async function cfPipeline(src,o,onStatus){
- const pool=[];
+ const pool=[];let jsonBuf=null;
  for(const line of String(src).split(/\r?\n/).map(s=>s.trim()).filter(Boolean)){
+  if(jsonBuf!==null){jsonBuf+="\n"+line;if(cfBalanced(jsonBuf)){pool.push(...cfSplit(jsonBuf));jsonBuf=null}continue}
   if(/^https?:\/\//i.test(line)){onStatus&&onStatus(LANG==="fa"?"در حال دریافت ساب…":"Fetching subscription…");pool.push(...cfSplit(cfResolve(await fetchViaProxies(line,15000))))}
+  else if((line.startsWith("{")||line.startsWith("["))&&!cfBalanced(line))jsonBuf=line;
   else pool.push(...cfSplit(cfResolve(line)));
  }
+ if(jsonBuf!==null)pool.push(...cfSplit(jsonBuf));
  let list=pool.map(it=>{
   if(it.type==="json"){try{const obj=JSON.parse(it.raw);cfApplyJson(obj,o);return{kind:"json",obj}}catch(e){return{kind:"link",text:it.raw}}}
   return{kind:"link",text:cfProcessLink(it.raw,o).text};
@@ -804,7 +808,10 @@ function wireCF(){
  $("cfPresetSpeed").onclick=()=>{$("cfMultiIp").checked=true;$("cfPort").checked=true;$("cfPortSel").value="443";if(!$("cfIpList").value.trim())$("cfIpList").value=CF_SUGGESTED;setStatus("cfStatus","🚀 "+(LANG==="fa"?"پریست سرعت کلودفلر فعال شد":"Cloudflare speed preset applied"),"success")};
  $("cfProcess").onclick=()=>run("cfProcess","cfStatus",async()=>{
   const src=$("cfInput").value.trim();if(!src)throw new Error("empty");
-  const list=await cfPipeline(src,cfOpts(),m=>setStatus("cfStatus",'<span class="spinner"></span>'+esc(m)));
+  const opts=cfOpts();
+  if(opts.cleanIp&&!cfValidHost(opts.cleanIpValue)){setStatus("cfStatus",LANG==="fa"?"آی‌پی تمیز واردشده درست نیست 🙂":"That clean IP does not look right 🙂","error");return}
+  if(opts.multiIp&&!opts.ipList.length){setStatus("cfStatus",LANG==="fa"?"لیست آی‌پی‌های تمیز خالیه یا آی‌پی معتبری نداره 🙂":"The clean IP list is empty or has no valid IP 🙂","error");return}
+  const list=await cfPipeline(src,opts,m=>setStatus("cfStatus",'<span class="spinner"></span>'+esc(m)));
   const mode=$("cfMode").value;let out="";
   if(mode==="json"){out=JSON.stringify(list.map(p=>p.kind==="json"?p.obj:(cfParseObj(p.text)||p.text)),null,2)}
   else{out=list.map(p=>p.kind==="json"?JSON.stringify(p.obj):p.text).join("\n");if(mode==="b64")out=cfUtf8ToB64(out)}
@@ -817,7 +824,7 @@ function wireCF(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="FM-CF-Config-Editor-output.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  };
 }
-render();applyLang();applyTheme(localStorage.getItem("fmo-theme")==="light");wire();
+render();applyLang();applyTheme(store.get("fmo-theme")==="light");wire();
 
 </script>
 
@@ -957,7 +964,7 @@ render();applyLang();applyTheme(localStorage.getItem("fmo-theme")==="light");wir
       var deferred = null;
       function isEn() {
         try {
-          var l = localStorage.getItem("fm-language") || localStorage.getItem("fmo-language");
+          var l = localStorage.getItem("fmo-language") || localStorage.getItem("fm-language");
           if (l) return l === "en";
         } catch (e) {}
         return document.documentElement.lang === "en";
@@ -1017,10 +1024,6 @@ render();applyLang();applyTheme(localStorage.getItem("fmo-theme")==="light");wir
       new MutationObserver(renderText).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
       function showBtn() { if (!installed && /^https?:$/.test(location.protocol)) { renderText(); btn.style.display = "inline-flex"; } }
-      try {
-        new MutationObserver(function () { renderText(); })
-          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-      } catch (e) {}
       showBtn();
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
