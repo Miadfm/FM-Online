@@ -1,5 +1,5 @@
 // FM Panel Online — service worker (PWA app shell)
-const CACHE = "fm-panel-online-v2-pwa3";
+const CACHE = "fm-panel-online-v2-pwa4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon.svg", "./icon.svg", "./icon.svg", "./icon.svg"];
 
