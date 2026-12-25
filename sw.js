@@ -1,9 +1,13 @@
 // FM Panel Online — service worker (PWA app shell)
-const CACHE = "fm-panel-online-v3-pwa6";
+const CACHE = "fm-panel-online-v3.1-pwa1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {

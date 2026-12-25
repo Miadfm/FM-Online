@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FM Panel Online v3 — پنل آنلاین Miadfm</title>
-<meta name="description" content="FM Panel Online v3: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم، دیکشنری، تعطیلات ایران و ویرایش کانفیگ" />
+<title>FM Panel Online v3.1 — پنل آنلاین Miadfm</title>
+<meta name="description" content="FM Panel Online v3.1: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم، دیکشنری، تعطیلات ایران و ویرایش کانفیگ" />
 <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -264,11 +264,22 @@ function parseTGJU(d){
  };
  return{rates,names,gold:gold>0?gold:null,extras,source:"TGJU"};
 }
+function fmtClock(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,"0");
+ const clock=p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+ const today=new Date();const sameDay=d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()&&d.getDate()===today.getDate();
+ return sameDay?clock:d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+clock}
+function updatedRow(ts){return[LANG==="fa"?"🕐 آخرین آپدیت":"🕐 Last updated",ts?fmtClock(ts):"—"]}
 async function fetchTGJU(force){
- if(tgjuCache&&!force)return tgjuCache;
- for(const host of["call1","call2"]){
-  try{const txt=await fetchViaProxies("https://"+host+".tgju.org/ajax.json");const data=parseTGJU(JSON.parse(txt));
-   if(data.rates.USD){tgjuCache=data;return data}}catch(e){}
+ if(tgjuCache&&!force&&Date.now()-tgjuCache.updatedAt<60000)return tgjuCache;
+ /* primary host first (direct, CORS-enabled), then mirror host, then via proxy */
+ const attempts=[
+  {url:"https://call2.tgju.org/ajax.json",via:null},
+  {url:"https://call3.tgju.org/ajax.json",via:"mirror"},
+  {url:"https://api.allorigins.win/raw?url="+encodeURIComponent("https://call2.tgju.org/ajax.json"),via:"proxy"},
+ ];
+ for(const a of attempts){
+  try{const txt=await fetchText(a.url,a.via==="proxy"?14000:9000);const data=parseTGJU(JSON.parse(txt));
+   if(data.rates.USD){data.updatedAt=Date.now();data.fallback=!!a.via;tgjuCache=data;return data}}catch(e){}
  }
  throw new Error("tgju failed");
 }
@@ -277,11 +288,11 @@ async function fetchRatesFallback(){
  if(!d.rates||!d.rates.IRR)throw new Error("rates");
  const usdT=rialToToman(d.rates.IRR);const rates={IRT:1};
  for(const c of["USD","EUR","GBP","AED","TRY","CHF","CAD","AUD","CNY","JPY","INR","RUB"])if(d.rates[c])rates[c]=usdT/d.rates[c];
- return{rates,names:{},gold:null,extras:{},source:"ExchangeRate-API"};
+ return{rates,names:{},gold:null,extras:{},source:"ExchangeRate-API",updatedAt:Date.now(),fallback:true};
 }
 async function getRates(){try{return await fetchTGJU()}catch(e){return fetchRatesFallback()}}
 function fxConvert(amt,from,to,rates){return amt*rates[from]/rates[to]}
-window.FMOnlineTest.parseTGJU=parseTGJU;window.FMOnlineTest.tgjuItem=tgjuItem;window.FMOnlineTest.fxConvert=fxConvert;window.FMOnlineTest.getRates=getRates;
+window.FMOnlineTest.parseTGJU=parseTGJU;window.FMOnlineTest.tgjuItem=tgjuItem;window.FMOnlineTest.fxConvert=fxConvert;window.FMOnlineTest.getRates=getRates;window.FMOnlineTest.fmtClock=fmtClock;window.FMOnlineTest.fetchTGJU=fetchTGJU;
 function fillFxOptions(data){
  const codes=Object.keys(data.rates);if(codes.length<2)return;
  for(const id of["fxFrom","fxTo"]){const sel=$(id);if(!sel)continue;const cur=sel.value;
@@ -404,7 +415,7 @@ function showSection(sec,keepScroll){
 }
 function applyLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="fa"?"rtl":"ltr";
- document.title=LANG==="fa"?"FM Panel Online v3 — پنل آنلاین Miadfm":"FM Panel Online v3 — Miadfm Online Panel";
+ document.title=LANG==="fa"?"FM Panel Online v3.1 — پنل آنلاین Miadfm":"FM Panel Online v3.1 — Miadfm Online Panel";
  $("langBtn").textContent=LANG==="fa"?"EN":"FA";
  document.querySelectorAll("[data-fa]").forEach(el=>{el.textContent=LANG==="fa"?el.dataset.fa:el.dataset.en});
  document.querySelectorAll("[data-fa-ph]").forEach(el=>{el.placeholder=LANG==="fa"?el.dataset.faPh:el.dataset.enPh});
@@ -511,14 +522,32 @@ function wire(){
    line("🪙 نیم‌سکه (تومان)","🪙 Half coin (Toman)",ex.nim),
    line("🪙 ربع‌سکه (تومان)","🪙 Quarter coin (Toman)",ex.rob),
    line("₮ تتر (تومان)","₮ Tether (Toman)",tether),
-   [LANG==="fa"?"منبع قیمت":"Price source",srcs.join(" + "),true],
+   [LANG==="fa"?"منبع قیمت":"Price source",srcs.join(" + ")+(data.fallback?(LANG==="fa"?" (منبع جایگزین)":" (fallback source)"):""),true],
+   updatedRow(data.updatedAt),
   ]);setStatus("goldStatus","✅","success");
  });
  if($("cryptoBtn"))$("cryptoBtn").onclick=()=>run("cryptoBtn","cryptoStatus",async()=>{
-  const ids="bitcoin,ethereum,tether,binancecoin,solana,the-open-network,dogecoin";
-  const d=await fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids="+ids+"&vs_currencies=usd&include_24hr_change=true");
   const names={bitcoin:"₿ Bitcoin",ethereum:"Ξ Ethereum",tether:"₮ Tether",binancecoin:"BNB",solana:"◎ Solana","the-open-network":"💎 Toncoin",dogecoin:"Ð Dogecoin"};
-  rows("cryptoResult",Object.keys(names).filter(k=>d[k]).map(k=>{const ch=d[k].usd_24h_change;return[names[k],"$"+fmtPrice(d[k].usd,d[k].usd<1?4:2)+(ch==null?"":"  ("+(ch>=0?"▲":"▼")+Math.abs(ch).toFixed(1)+"%)")]}));
+  let prices=null,source="CoinGecko";
+  try{
+   const ids="bitcoin,ethereum,tether,binancecoin,solana,the-open-network,dogecoin";
+   const d=await fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids="+ids+"&vs_currencies=usd&include_24hr_change=true");
+   prices={};for(const k in names)if(d[k]&&d[k].usd)prices[k]={usd:d[k].usd,ch:d[k].usd_24h_change};
+   if(!prices.bitcoin)prices=null;
+  }catch(e){}
+  if(!prices){ /* fallback source */
+   const pairs={bitcoin:"XXBTZUSD",ethereum:"XETHZUSD",tether:"USDTZUSD",binancecoin:"BNBUSD",solana:"SOLUSD","the-open-network":"TONUSD",dogecoin:"XDGUSD"};
+   const d=await fetchJSON("https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD,USDTUSD,BNBUSD,SOLUSD,TONUSD,DOGEUSD");
+   const res=(d&&d.result)||{};prices={};
+   for(const k in pairs){const it=res[pairs[k]];if(it&&it.c&&it.o){const usd=parseFloat(it.c[0]),open=parseFloat(it.o);
+    if(usd>0)prices[k]={usd,ch:open>0?(usd-open)/open*100:null}}}
+   if(!prices.bitcoin)throw new Error("crypto failed");
+   source="Kraken"+(LANG==="fa"?" (منبع جایگزین)":" (fallback source)");
+  }
+  const out=Object.keys(names).filter(k=>prices[k]).map(k=>{const ch=prices[k].ch;return[names[k],"$"+fmtPrice(prices[k].usd,prices[k].usd<1?4:2)+(ch==null?"":"  ("+(ch>=0?"▲":"▼")+Math.abs(ch).toFixed(1)+"%)")]});
+  out.push([LANG==="fa"?"منبع قیمت":"Price source",source,true]);
+  out.push(updatedRow(Date.now()));
+  rows("cryptoResult",out);
   setStatus("cryptoStatus","✅","success");
  });
  if($("fxBtn"))$("fxBtn").onclick=()=>run("fxBtn","fxStatus",async()=>{
@@ -533,7 +562,8 @@ function wire(){
   rows("fxResult",[
    [fmtPrice(amt)+" "+lbl(from),fmtPrice(result,to==="IRT"?0:4)+" "+lbl(to)],
    ["1 "+lbl(from),fmtPrice(unit,to==="IRT"?0:6)+" "+lbl(to)],
-   [LANG==="fa"?"منبع قیمت":"Price source",data.source,true],
+   [LANG==="fa"?"منبع قیمت":"Price source",data.source+(data.fallback?(LANG==="fa"?" (منبع جایگزین)":" (fallback source)"):""),true],
+   updatedRow(data.updatedAt),
   ]);setStatus("fxStatus","✅","success");
  });
  if($("wxBtn"))$("wxBtn").onclick=()=>run("wxBtn","wxStatus",async()=>{
@@ -1372,7 +1402,7 @@ render();applyLang();applyTheme(store.get("fmo-theme")==="light");wire();
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v3</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v3.1</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>20</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
@@ -1532,9 +1562,64 @@ render();applyLang();applyTheme(store.get("fmo-theme")==="light");wire();
       window.addEventListener("appinstalled", function () {
         deferred = null; installed = true; btn.style.display = "none"; closeModal();
       });
+      /* New-version toast: shown when a fresh service worker takes over.
+         No-op on file:// (guarded by protocol check below). */
+      var updateToast = null;
+      function showUpdateToast() {
+        if (updateToast) { renderUpdateToast(); return; }
+        var en = isEn();
+        var box = document.createElement("div");
+        box.id = "fmUpdateToast";
+        box.setAttribute("role", "status");
+        box.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:10001;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:999px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(139,92,246,.65);box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:14px;font-family:inherit";
+        var msg = document.createElement("span");
+        msg.id = "fmUpdateMsg";
+        var upd = document.createElement("button");
+        upd.id = "fmUpdateBtn"; upd.type = "button";
+        upd.style.cssText = "border:0;cursor:pointer;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font:inherit;font-weight:700;white-space:nowrap";
+        upd.addEventListener("click", function () { window.location.reload(); });
+        var dismiss = document.createElement("button");
+        dismiss.id = "fmUpdateDismiss"; dismiss.type = "button";
+        dismiss.style.cssText = "border:0;cursor:pointer;background:transparent;color:#cbd5e1;font:inherit;font-size:16px;line-height:1;padding:4px";
+        dismiss.textContent = "✕";
+        dismiss.addEventListener("click", function () { box.remove(); updateToast = null; });
+        box.appendChild(msg); box.appendChild(upd); box.appendChild(dismiss);
+        document.body.appendChild(box);
+        updateToast = box;
+        renderUpdateToast();
+      }
+      function renderUpdateToast() {
+        if (!updateToast) return;
+        var en = isEn();
+        updateToast.dir = en ? "ltr" : "rtl";
+        document.getElementById("fmUpdateMsg").textContent = en ? "🎉 A new version is available!" : "🎉 نسخه جدید اومد!";
+        document.getElementById("fmUpdateBtn").textContent = en ? "Update" : "به‌روزرسانی";
+        document.getElementById("fmUpdateDismiss").setAttribute("aria-label", en ? "Dismiss" : "بستن");
+      }
+      new MutationObserver(renderUpdateToast).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      window.FMOnlineTest = window.FMOnlineTest || {};
+      window.FMOnlineTest.showUpdateToast = showUpdateToast;
       if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js").catch(function () {});
+          var hadController = !!navigator.serviceWorker.controller;
+          navigator.serviceWorker.register("sw.js").then(function (reg) {
+            function watchWorker(worker) {
+              if (!worker) return;
+              worker.addEventListener("statechange", function () {
+                if (worker.state === "installed" && hadController) showUpdateToast();
+              });
+            }
+            if (reg.waiting && hadController) showUpdateToast();
+            reg.addEventListener("updatefound", function () { watchWorker(reg.installing); });
+            setInterval(function () { reg.update().catch(function () {}); }, 30 * 60 * 1000);
+            document.addEventListener("visibilitychange", function () {
+              if (document.visibilityState === "visible") reg.update().catch(function () {});
+            });
+          }).catch(function () {});
+          navigator.serviceWorker.addEventListener("controllerchange", function () {
+            if (hadController) showUpdateToast();
+            hadController = true;
+          });
         });
       }
     })();
