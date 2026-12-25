@@ -1,12 +1,16 @@
 # 🌐 FM Panel Online v3.1 — Miadfm Online Tools
 
-**20 online tools in a single HTML file.** The online companion to [FM Panel Offline](https://github.com/Miadfm/FM-panel) — same look, same bilingual English / Persian interface, but powered by live data.
+**20 online tools in a single HTML file.** Network, market prices, daily life & web tools with live data — download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-| 📱 Mobile (dark) | 🖥️ Desktop (light) |
+**Version 3.1 — Bilingual English / Persian**
+
+| Desktop — dark | Desktop — light |
 | --- | --- |
-| ![FM Panel Online on mobile, dark theme](screenshot-mobile-dark.svg) | ![FM Panel Online on desktop, light theme](screenshot-desktop-light.svg) |
+| ![FM Panel Online on desktop, dark theme](screenshot-desktop-dark.svg) | ![FM Panel Online on desktop, light theme](screenshot-desktop-light.svg) |
 
-**Version 3.1 (v3.1) — Bilingual English / Persian**
+| Mobile — dark | Mobile — light |
+| --- | --- |
+| <img src="screenshot-mobile-dark.svg" alt="FM Panel Online on mobile, dark theme" width="300" /> | <img src="screenshot-mobile-light.svg" alt="FM Panel Online on mobile, light theme" width="300" /> |
 
 ## Sections
 - **🌍 Network** — my IP & location, IP & ASN info with approximate VPN/proxy detection, DNS lookup, domain info, **FM Ping** speed test (ping, jitter, packet loss, download/upload in MB/s with a 4-color rating calibrated for Iran internet 🔴🟡🟢🔵), **FM CF Config Editor** for subscription links and VLESS/Trojan configs, WebRTC leak & DNS-over-HTTPS check, multi-server world ping
@@ -18,9 +22,9 @@
 - 📦 **Single file** — download `index.html` and open it anywhere, or use it online via GitHub Pages
 - 🌐 English (LTR) and Persian (RTL), with the chosen language remembered
 - 🌙 Light/dark themes, 🔎 tool search and ⭐ favorites
-- 💱 Prices in Toman with English digits, straight from TGJU — with automatic fallback sources if the main one is down, and the last-updated time shown on every price card
-- 🎉 **New-version toast** in the installed app: when an update arrives, a small bilingual prompt offers one-tap refresh
 - ℹ️ **About menu** at the top — version, star & repository links
+- 🔔 **Update notice** — the installed PWA tells you when a new version is ready, with a one-tap refresh
+- 💱 Prices in Toman with English digits, straight from TGJU — with automatic fallback sources if the main one is down, and the last-updated time shown on every price card
 - 🚀 Speed rating made for Iran: under 1 MB/s 🔴, 1–5 🟡, 5–8 🟢, over 8 MB/s 🔵 **Beast**
 
 ## Usage
@@ -32,13 +36,18 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 > ⭐ If you like the panel, I'd really appreciate a star on GitHub — it really helps! 🙏
 
+🔐 **Sister panel:** [FM Panel Offline](https://github.com/Miadfm/FM-panel) — the fully offline tools (security, text, image & media…) live there, at https://miadfm.github.io/FM-panel/
+
+## License
+[MIT](LICENSE) © 2026 Miadfm
+
 ---
 
 # 🌐 FM Panel Online v3.1 — ابزارهای آنلاین Miadfm
 
-**20 ابزار آنلاین در یک فایل HTML تکی.** همراه آنلاین [FM Panel Offline](https://github.com/Miadfm/FM-panel) با همان ظاهر و رابط دوزبانه انگلیسی / فارسی، ولی با داده‌های زنده.
+**20 ابزار آنلاین در یک فایل HTML تکی.** ابزارهای شبکه، قیمت‌های بازار، روزمره و وب با داده‌های زنده؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 3.1 (v3.1) — دوزبانه انگلیسی / فارسی**
+**نسخه 3.1 — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
 - **🌍 شبکه** — آی‌پی و موقعیت من، اطلاعات IP و ASN با تشخیص تقریبی VPN و پروکسی، بررسی DNS، اطلاعات دامنه، تست سرعت **FM Ping** (پینگ، جیتر، پکت‌لاس، دانلود/آپلود به مگابایت بر ثانیه با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🔴🟡🟢🔵) و **FM CF Config Editor** برای لینک ساب و کانفیگ‌های VLESS/Trojan، تست نشت WebRTC و وضعیت DNS-over-HTTPS، پینگ چند سرور دنیا
@@ -50,9 +59,9 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 - 📦 **یک فایل تکی** — فایل `index.html` رو دانلود کن و هرجا بازش کن، یا آنلاین از GitHub Pages استفاده کن
 - 🌐 انگلیسی (چپ‌به‌راست) و فارسی (راست‌به‌چپ) با ذخیره زبان انتخابی
 - 🌙 تم روشن و تاریک، 🔎 جستجوی ابزار و ⭐ علاقه‌مندی‌ها
-- 💱 قیمت‌ها به تومان و با اعداد انگلیسی، مستقیم از TGJU — با منبع جایگزین خودکار اگه منبع اصلی جواب نده و نمایش ساعت آخرین آپدیت روی کارت‌های قیمت
-- 🎉 **پیام «نسخه جدید اومد»** توی برنامه نصب‌شده: وقتی آپدیت برسه، یه پیام کوچیک دوزبانه با دکمه به‌روزرسانی نشون داده می‌شه
 - ℹ️ **منوی About** بالای صفحه — نسخه، استار و لینک مخزن
+- 🔔 **پیام نسخه جدید** — نسخه نصب‌شده (PWA) وقتی نسخه تازه‌ای آماده شد خبر می‌ده و با یه کلیک به‌روز می‌شه
+- 💱 قیمت‌ها به تومان و با اعداد انگلیسی، مستقیم از TGJU — با منبع جایگزین خودکار اگه منبع اصلی جواب نده و نمایش ساعت آخرین آپدیت روی کارت‌های قیمت
 - 🚀 رتبه‌بندی سرعت مخصوص ایران: زیر 1 مگابایت 🔴، بین 1 تا 5 🟡، بین 5 تا 8 🟢 و بالای 8 مگابایت 🔵 **خفن**
 
 ## استفاده
@@ -64,6 +73,7 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 > ⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی؛ خیلی کمکم می‌کنه! 🙏
 
-## 📄 License / مجوز
+🔐 **پنل خواهر:** [FM Panel Offline](https://github.com/Miadfm/FM-panel) — ابزارهای کاملاً آفلاین (امنیت، متن، تصویر و مدیا…) اونجا هستن: https://miadfm.github.io/FM-panel/
 
+## مجوز
 [MIT](LICENSE) © 2026 Miadfm
