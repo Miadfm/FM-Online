@@ -1,14 +1,14 @@
-# 🌐 FM Panel Online v2 — Miadfm Online Tools
+# 🌐 FM Panel Online v3 — Miadfm Online Tools
 
-**15 online tools in a single HTML file.** The online companion to [FM Panel Offline](https://github.com/Miadfm/FM-panel) — same look, same bilingual English / Persian interface, but powered by live data.
+**20 online tools in a single HTML file.** The online companion to [FM Panel Offline](https://github.com/Miadfm/FM-panel) — same look, same bilingual English / Persian interface, but powered by live data.
 
-**Version 2 (v2) — Bilingual English / Persian**
+**Version 3 (v3) — Bilingual English / Persian**
 
 ## Sections
-- **🌍 Network** — my IP & location, DNS lookup, domain info, **FM Ping** speed test (ping, jitter, packet loss, download/upload in MB/s with a 4-color rating calibrated for Iran internet 🔴🟡🟢🔵), **FM CF Config Editor** for subscription links and VLESS/Trojan configs, WebRTC leak & DNS-over-HTTPS check, multi-server world ping
+- **🌍 Network** — my IP & location, IP & ASN info with approximate VPN/proxy detection, DNS lookup, domain info, **FM Ping** speed test (ping, jitter, packet loss, download/upload in MB/s with a 4-color rating calibrated for Iran internet 🔴🟡🟢🔵), **FM CF Config Editor** for subscription links and VLESS/Trojan configs, WebRTC leak & DNS-over-HTTPS check, multi-server world ping
 - **💰 Market** — USD, 18k gold, Emami/half/quarter coin & Tether prices with daily change and currency converter powered by **TGJU** (multi-source fallback), live crypto prices
-- **☀️ Daily** — weather for any city with an hourly temperature & rain chart, translator (Persian / English / Russian / Japanese, with Google Translate fallback)
-- **🔗 Web** — link shortener, password breach check (k-anonymity — your password never leaves your device), multi-site status checker
+- **☀️ Daily** — weather for any city with an hourly temperature & rain chart, translator (Persian / English / Russian / Japanese, with Google Translate fallback), Persian/English dictionary with pronunciation, examples & Dehkhoda entries, official Iranian holidays calendar with Nowruz/Yalda countdowns, Iranian phone prefix lookup (operator & province)
+- **🔗 Web** — live status of famous services (GitHub, Cloudflare, Discord & more), link shortener, password breach check (k-anonymity — your password never leaves your device), multi-site status checker
 
 ## Highlights
 - 📦 **Single file** — download `index.html` and open it anywhere, or use it online via GitHub Pages
@@ -29,17 +29,17 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 ---
 
-# 🌐 FM Panel Online v2 — ابزارهای آنلاین Miadfm
+# 🌐 FM Panel Online v3 — ابزارهای آنلاین Miadfm
 
-**15 ابزار آنلاین در یک فایل HTML تکی.** همراه آنلاین [FM Panel Offline](https://github.com/Miadfm/FM-panel) با همان ظاهر و رابط دوزبانه انگلیسی / فارسی، ولی با داده‌های زنده.
+**20 ابزار آنلاین در یک فایل HTML تکی.** همراه آنلاین [FM Panel Offline](https://github.com/Miadfm/FM-panel) با همان ظاهر و رابط دوزبانه انگلیسی / فارسی، ولی با داده‌های زنده.
 
-**نسخه 2 (v2) — دوزبانه انگلیسی / فارسی**
+**نسخه 3 (v3) — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
-- **🌍 شبکه** — آی‌پی و موقعیت من، بررسی DNS، اطلاعات دامنه، تست سرعت **FM Ping** (پینگ، جیتر، پکت‌لاس، دانلود/آپلود به مگابایت بر ثانیه با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🔴🟡🟢🔵) و **FM CF Config Editor** برای لینک ساب و کانفیگ‌های VLESS/Trojan، تست نشت WebRTC و وضعیت DNS-over-HTTPS، پینگ چند سرور دنیا
+- **🌍 شبکه** — آی‌پی و موقعیت من، اطلاعات IP و ASN با تشخیص تقریبی VPN و پروکسی، بررسی DNS، اطلاعات دامنه، تست سرعت **FM Ping** (پینگ، جیتر، پکت‌لاس، دانلود/آپلود به مگابایت بر ثانیه با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🔴🟡🟢🔵) و **FM CF Config Editor** برای لینک ساب و کانفیگ‌های VLESS/Trojan، تست نشت WebRTC و وضعیت DNS-over-HTTPS، پینگ چند سرور دنیا
 - **💰 بازار** — قیمت دلار، طلای 18 عیار، سکه و نیم و ربع و تتر با تغییر روزانه و مبدل ارز با قیمت‌های **TGJU** (با منبع جایگزین)، قیمت لحظه‌ای ارز دیجیتال
-- **☀️ روزمره** — آب‌وهوای هر شهر با نمودار ساعتی دما و بارش، مترجم (فارسی / انگلیسی / روسی / ژاپنی، با مترجم گوگل به‌عنوان جایگزین)
-- **🔗 وب** — کوتاه‌کننده لینک، بررسی لو رفتن رمز عبور (رمزت هیچ‌وقت از دستگاهت بیرون نمی‌ره) و بررسی وضعیت چند سایت هم‌زمان
+- **☀️ روزمره** — آب‌وهوای هر شهر با نمودار ساعتی دما و بارش، مترجم (فارسی / انگلیسی / روسی / ژاپنی، با مترجم گوگل به‌عنوان جایگزین)، دیکشنری فارسی و انگلیسی با تلفظ و مثال و مدخل دهخدا، تقویم تعطیلات رسمی ایران با شمارش معکوس نوروز و یلدا، شناسایی اپراتور و استان از پیش‌شماره تلفن ایران
+- **🔗 وب** — وضعیت زنده سرویس‌های معروف (GitHub و Cloudflare و Discord و چندتای دیگر)، کوتاه‌کننده لینک، بررسی لو رفتن رمز عبور (رمزت هیچ‌وقت از دستگاهت بیرون نمی‌ره) و بررسی وضعیت چند سایت هم‌زمان
 
 ## ویژگی‌ها
 - 📦 **یک فایل تکی** — فایل `index.html` رو دانلود کن و هرجا بازش کن، یا آنلاین از GitHub Pages استفاده کن

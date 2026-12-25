@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FM Panel Online v2 — پنل آنلاین Miadfm</title>
-<meta name="description" content="FM Panel Online v2: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم و ویرایش کانفیگ" />
+<title>FM Panel Online v3 — پنل آنلاین Miadfm</title>
+<meta name="description" content="FM Panel Online v3: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم، دیکشنری، تعطیلات ایران و ویرایش کانفیگ" />
 <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -63,7 +63,7 @@ body.light .status.error{color:#b91c1c}
 .result-line{display:flex;justify-content:space-between;gap:6px 16px;padding:8px 0;border-bottom:1px solid var(--inner-border);align-items:center;flex-wrap:wrap}.result-line>span:first-child{flex:0 1 auto;min-width:0}.result-line .v{flex:1 1 180px;min-width:0}
 .result-line:last-child{border-bottom:0}
 .result-line .v{direction:ltr;text-align:left;color:var(--value);font-family:Consolas,monospace;word-break:break-all}
-.result-line .v.fa{direction:rtl;font-family:inherit;text-align:right;word-break:normal;overflow-wrap:break-word;line-height:1.9}
+.result-line .v.fa{direction:rtl;font-family:inherit;text-align:right;word-break:normal;overflow-wrap:break-word;line-height:1.9}.result-line .v.wrap{direction:ltr;text-align:left;font-family:inherit;word-break:normal;overflow-wrap:break-word;line-height:1.9}
 .hint{color:var(--muted);font-size:13px;line-height:1.8;margin-top:10px}
 footer{text-align:center;margin-top:22px;color:var(--muted);font-size:13px;line-height:2}
 
@@ -289,10 +289,10 @@ function fillFxOptions(data){
   sel.value=codes.includes(cur)?cur:(id==="fxFrom"?"USD":"IRT");}
 }
 const SECTIONS=[
- {id:"network",fa:"🌍 شبکه",en:"🌍 Network",dFa:"IP، DNS، دامنه، تست نشت، پینگ جهانی، سرعت اینترنت و ویرایش کانفیگ",dEn:"IP, DNS, domain, leak test, world ping, speed test & config editor"},
+ {id:"network",fa:"🌍 شبکه",en:"🌍 Network",dFa:"IP و ASN و تشخیص VPN، DNS، دامنه، تست نشت، پینگ جهانی، سرعت اینترنت و ویرایش کانفیگ",dEn:"IP, ASN & VPN check, DNS, domain, leak test, world ping, speed test & config editor"},
  {id:"market",fa:"💰 بازار",en:"💰 Market",dFa:"دلار، طلا، سکه و تتر، ارز دیجیتال و تبدیل ارز لحظه‌ای",dEn:"USD, gold, coins & Tether, crypto and live currency conversion"},
- {id:"daily",fa:"☀️ روزمره",en:"☀️ Daily",dFa:"آب‌وهوای ساعتی و مترجم",dEn:"Hourly weather and translator"},
- {id:"web",fa:"🔗 وب",en:"🔗 Web",dFa:"وضعیت سایت‌ها، کوتاه‌کننده لینک و بررسی لو رفتن رمز عبور",dEn:"Site status, link shortener and password breach check"},
+ {id:"daily",fa:"☀️ روزمره",en:"☀️ Daily",dFa:"آب‌وهوای ساعتی، مترجم، دیکشنری، تعطیلات ایران و تشخیص اپراتور شماره",dEn:"Hourly weather, translator, dictionary, Iran holidays & phone operator check"},
+ {id:"web",fa:"🔗 وب",en:"🔗 Web",dFa:"وضعیت سایت‌ها و سرویس‌های معروف، کوتاه‌کننده لینک و بررسی لو رفتن رمز عبور",dEn:"Site & popular service status, link shortener and password breach check"},
 ];
 function card(id,sec,fa,en,dFa,dEn,body,full,kw){
  return {id,sec,fa,en,kw:kw||"",html:'<section class="card'+(full?" full":"")+'" data-tool="'+id+'" data-kw="'+esc((fa+" "+en+" "+(kw||"")).toLowerCase())+'"><button class="fav-btn" data-fav="'+id+'" title="⭐">☆</button><h2 data-fa="'+esc(fa)+'" data-en="'+esc(en)+'"></h2><p class="desc" data-fa="'+esc(dFa)+'" data-en="'+esc(dEn)+'"></p>'+body+'</section>'};
@@ -300,6 +300,9 @@ function card(id,sec,fa,en,dFa,dEn,body,full,kw){
 const CARDS=[
 card("ip","network","🌍 آی‌پی من","🌍 My IP","آی‌پی عمومی و کشور و شهرت رو نشون می‌ده.","Shows your public IP, country and city.",
  '<div class="actions"><button id="ipBtn" data-fa="نمایش آی‌پی من" data-en="Show my IP"></button></div><div class="status" id="ipStatus"></div><div class="result-box" id="ipResult"></div>',false,"ip address کشور شهر location"),
+card("ipinfo","network","🛡️ اطلاعات IP و ASN و تشخیص VPN","🛡️ IP, ASN & VPN Check","ASN و نام شبکه و شهر آی‌پی رو نشون می‌ده و تقریبی می‌گه آی‌پی مال VPN/پروکسی/دیتاسنتر هست یا اینترنت معمولی.","Shows the ASN, network name and city of an IP and roughly tells whether it looks like a VPN/proxy/datacenter or a normal connection.",
+ '<label data-fa="آی‌پی (خالی = آی‌پی خودت)" data-en="IP (empty = your own IP)"></label><input id="ipiInput" class="ltr" placeholder="8.8.8.8" spellcheck="false"><div class="actions"><button id="ipiBtn" data-fa="بررسی آی‌پی 🛡️" data-en="Check IP 🛡️"></button></div><div class="status" id="ipiStatus"></div><div class="result-box" id="ipiResult"></div>'+
+ '<p class="hint" data-fa="تشخیص VPN/پروکسی تقریبیه و از نوع شبکه (دیتاسنتر/هاستینگ یا اینترنت خانگی) حدس زده می‌شه؛ قطعی نیست و بعضی VPNها ممکنه دیده نشن." data-en="VPN/proxy detection is approximate, guessed from the network type (datacenter/hosting vs residential); it is not certain and some VPNs may not be detected."></p>',false,"ip asn vpn proxy datacenter isp آی پی ای اس ان وی پی ان پروکسی دیتاسنتر"),
 card("dns","network","🧭 بررسی DNS","🧭 DNS Lookup","رکوردهای DNS یه دامنه رو از Google DNS می‌گیره.","Fetches DNS records for a domain via Google DNS.",
  '<label data-fa="دامنه" data-en="Domain"></label><div class="row2"><input id="dnsInput" class="ltr" placeholder="example.com" spellcheck="false"><select id="dnsType"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>NS</option><option>TXT</option></select></div><div class="actions"><button id="dnsBtn" data-fa="بررسی DNS" data-en="Look up"></button></div><div class="status" id="dnsStatus"></div><div class="result-box" id="dnsResult"></div>',false,"dns record دامنه"),
 card("domain","network","🏷️ اطلاعات دامنه","🏷️ Domain Info","ثبت‌کننده، تاریخ ثبت و انقضای دامنه رو نشون می‌ده.","Shows registrar, creation and expiry dates of a domain.",
@@ -363,10 +366,20 @@ card("translate","daily","🌐 مترجم","🌐 Translator","ترجمه سری�
  '<label data-fa="متن" data-en="Text"></label><textarea id="trInput" dir="auto" style="min-height:80px"></textarea>'+
  '<div class="row2"><div><label data-fa="از زبان" data-en="From"></label><select id="trFrom"><option value="fa" selected data-fa="فارسی" data-en="Persian"></option><option value="en" data-fa="انگلیسی" data-en="English"></option><option value="ru" data-fa="روسی" data-en="Russian"></option><option value="ja" data-fa="ژاپنی" data-en="Japanese"></option></select></div><div><label data-fa="به زبان" data-en="To"></label><select id="trTo"><option value="fa" data-fa="فارسی" data-en="Persian"></option><option value="en" selected data-fa="انگلیسی" data-en="English"></option><option value="ru" data-fa="روسی" data-en="Russian"></option><option value="ja" data-fa="ژاپنی" data-en="Japanese"></option></select></div></div><div class="actions"><button id="trBtn" data-fa="ترجمه کن" data-en="Translate"></button></div>'+
  '<div class="status" id="trStatus"></div><label data-fa="ترجمه" data-en="Translation"></label><textarea id="trOutput" dir="auto" readonly style="min-height:80px"></textarea>',false,"translate ترجمه زبان روسی ژاپنی russian japanese"),
+card("dict","daily","📖 دیکشنری فارسی/انگلیسی","📖 Persian/English Dictionary","لغت فارسی یا انگلیسی بده؛ معنی، تلفظ، مترادف و مثال می‌گیری. برای لغت فارسی معنی دهخدا هم میاد.","Enter a Persian or English word to get its meaning, pronunciation, synonyms and an example. Persian words also get the Dehkhoda entry.",
+ '<label data-fa="لغت" data-en="Word"></label><input id="dictInput" dir="auto" data-fa-ph="مثلاً کتاب یا hello" data-en-ph="e.g. hello or کتاب" spellcheck="false"><div class="actions"><button id="dictBtn" data-fa="جستجو در دیکشنری 📖" data-en="Look up 📖"></button></div><div class="status" id="dictStatus"></div><div class="result-box" id="dictResult"></div>',false,"dictionary word meaning pronunciation dehkhoda دیکشنری لغت معنی تلفظ دهخدا مترادف"),
+card("holidays","daily","🗓️ تعطیلات رسمی ایران و شمارش معکوس","🗓️ Iran Holidays & Countdown","تعطیلی بعدی، فهرست تعطیلات رسمی پیش رو با تاریخ شمسی و میلادی و شمارش معکوس نوروز و یلدا.","Next official holiday, upcoming Iran holidays with Jalali and Gregorian dates, plus countdowns to Nowruz and Yalda.",
+ '<div class="actions"><button id="holBtn" data-fa="نمایش تعطیلات 🗓️" data-en="Show holidays 🗓️"></button></div><div class="status" id="holStatus"></div><div class="result-box" id="holResult"></div>'+
+ '<p class="hint" data-fa="تعطیلات قمری بر اساس تقویم رسمی کشورن و ممکنه با اعلام رؤیت هلال یک روز جابه‌جا بشن. دادهٔ کامل قمری تا پایان ۱۴۰۶ داخل فایله؛ بعد از اون تعطیلات ثابت شمسی حساب می‌شن." data-en="Lunar holidays follow the official Iranian calendar and may shift by one day with moon-sighting announcements. Full lunar data is built in through the end of 1406; after that, fixed Jalali holidays are computed."></p>',false,"holiday calendar nowruz yalda countdown تعطیلات تقویم نوروز یلدا مناسبت شمارش معکوس"),
+card("phone","daily","📱 تشخیص اپراتور و شهر از شماره","📱 Operator & City from Number","شماره موبایل یا ثابت ایران رو بده تا اپراتور یا استان و شهرش معلوم بشه؛ کاملاً آفلاین و بدون ارسال شماره.","Enter an Iranian mobile or landline number to see its operator or province/city; fully offline, the number is never sent anywhere.",
+ '<label data-fa="شماره تلفن" data-en="Phone number"></label><input id="phInput" class="ltr" placeholder="0912 345 6789" spellcheck="false" inputmode="tel"><div class="actions"><button id="phBtn" data-fa="تشخیص بده 📱" data-en="Identify 📱"></button></div><div class="status" id="phStatus"></div><div class="result-box" id="phResult"></div>'+
+ '<p class="hint" data-fa="ارقام فارسی و +98 و 0098 هم قبولن. ⚠️ به‌خاطر ترابردپذیری، اپراتور فعلی شماره ممکنه با اپراتور اولیهٔ پیش‌شماره فرق کنه." data-en="Persian digits, +98 and 0098 are accepted. ⚠️ Due to number portability, the current operator may differ from the prefix original operator."></p>',false,"phone operator mobile landline prefix شماره اپراتور موبایل ثابت پیش شماره همراه اول ایرانسل رایتل"),
 card("sitecheck","web","🌍 وضعیت چند سایت","🌍 Multi-Site Status","چند سایت رو هم‌زمان چک می‌کنه که بالا هستن یا نه و زمان پاسخ هرکدوم رو نشون می‌ده.","Checks several sites at once and shows whether each is up, with response time.",
  '<label data-fa="سایت‌ها (هر خط یکی)" data-en="Sites (one per line)"></label><textarea id="siteInput" class="ltr" spellcheck="false" style="min-height:110px">https://www.google.com\nhttps://github.com\nhttps://www.youtube.com\nhttps://fa.wikipedia.org\nhttps://www.aparat.com</textarea>'+
  '<div class="actions"><button id="siteBtn" data-fa="بررسی همه 🌍" data-en="Check all 🌍"></button></div><div class="status" id="siteStatus"></div><div class="result-box" id="siteResult"></div>'+
  '<p class="hint" data-fa="به‌خاطر محدودیت CORS مرورگر، کد وضعیت HTTP سایت‌ها دیده نمی‌شه؛ فقط معلوم می‌شه سایت در دسترس هست یا نه (پاسخ opaque یعنی بالاست ✅). سایت http روی صفحه https ممکنه توسط مرورگر بلاک بشه." data-en="Due to browser CORS limits, HTTP status codes are not visible; this only shows whether a site is reachable (an opaque response means it is up ✅). An http site on an https page may be blocked by the browser."></p>',false,"site status up down وضعیت سایت بالا پایین آپتایم"),
+card("svcstatus","web","🚦 وضعیت زنده سرویس‌های معروف","🚦 Live Status of Popular Services","وضعیت لحظه‌ای سرویس‌های معروف رو از صفحهٔ وضعیت رسمی خودشون می‌گیره؛ سالم، اختلال یا قطع.","Fetches the live status of popular services from their own official status pages: operational, degraded or down.",
+ '<div class="actions"><button id="svcBtn" data-fa="بررسی وضعیت سرویس‌ها 🚦" data-en="Check service status 🚦"></button></div><div class="status" id="svcStatus"></div><div class="result-box" id="svcResult"></div>',false,"status github cloudflare discord openai google down outage وضعیت سرویس قطعی اختلال گیت هاب کلودفلر دیسکورد"),
 card("short","web","🔗 کوتاه‌کننده لینک","🔗 Link Shortener","لینک بلند رو کوتاه و قابل اشتراک می‌کنه.","Shortens long links for easy sharing.",
  '<label data-fa="لینک بلند" data-en="Long link"></label><input id="shInput" class="ltr" placeholder="https://example.com/very/long/link" spellcheck="false"><div class="actions"><button id="shBtn" data-fa="کوتاه کن" data-en="Shorten"></button></div><div class="status" id="shStatus"></div><div class="result-box" id="shResult"></div>',false,"short link لینک کوتاه"),
 card("breach","web","🔐 بررسی لو رفتن رمز عبور","🔐 Password Breach Check","چک می‌کنه رمزت توی نشت‌های اطلاعاتی لو رفته یا نه؛ خود رمز هیچ‌جا ارسال نمی‌شه.","Checks if your password appeared in data breaches; the password itself is never sent.",
@@ -391,7 +404,7 @@ function showSection(sec,keepScroll){
 }
 function applyLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="fa"?"rtl":"ltr";
- document.title=LANG==="fa"?"FM Panel Online v2 — پنل آنلاین Miadfm":"FM Panel Online v2 — Miadfm Online Panel";
+ document.title=LANG==="fa"?"FM Panel Online v3 — پنل آنلاین Miadfm":"FM Panel Online v3 — Miadfm Online Panel";
  $("langBtn").textContent=LANG==="fa"?"EN":"FA";
  document.querySelectorAll("[data-fa]").forEach(el=>{el.textContent=LANG==="fa"?el.dataset.fa:el.dataset.en});
  document.querySelectorAll("[data-fa-ph]").forEach(el=>{el.placeholder=LANG==="fa"?el.dataset.faPh:el.dataset.enPh});
@@ -717,6 +730,7 @@ function wire(){
  });
 
  wireCF();
+ wireV3();
 }
 async function sha1Hex(str){
  try{
@@ -745,6 +759,475 @@ function sha1Pure(str){
  }
  return h.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("").toUpperCase();
 }
+/* ===== FM Online v3 tools ===== */
+const faNum=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const hasFa=s=>/[\u0600-\u06FF]/.test(String(s||""));
+function v3Rows(id,pairs){const el=$(id);el.innerHTML=pairs.map(p=>{const v=String(p[1]);const cls=hasFa(v)?"v fa":(v.length>42||v.includes(" ")?"v wrap":"v");return'<div class="result-line"><span>'+esc(p[0])+'</span><span class="'+cls+'">'+esc(v)+"</span></div>"}).join("");el.classList.add("show")}
+
+/* --- Service status --- */
+const SVC_LIST=[
+ {name:"GitHub",url:"https://www.githubstatus.com/api/v2/status.json"},
+ {name:"Cloudflare",url:"https://www.cloudflarestatus.com/api/v2/status.json"},
+ {name:"Discord",url:"https://discordstatus.com/api/v2/status.json"},
+ {name:"OpenAI",url:"https://status.openai.com/api/v2/status.json"},
+ {name:"Google Workspace",google:true},
+ {name:"Vercel",url:"https://www.vercel-status.com/api/v2/status.json"},
+ {name:"npm",url:"https://status.npmjs.org/api/v2/status.json"},
+ {name:"Atlassian",url:"https://status.atlassian.com/api/v2/status.json"},
+];
+function svcBadge(ind,fa){
+ if(ind==="none")return"🟢 "+(fa?"سالم":"Operational");
+ if(ind==="minor")return"🟡 "+(fa?"اختلال جزئی":"Minor issue");
+ if(ind==="major")return"🟠 "+(fa?"اختلال جدی":"Major issue");
+ if(ind==="critical")return"🔴 "+(fa?"قطع / بحرانی":"Outage / critical");
+ if(ind==="maintenance")return"🔵 "+(fa?"در حال تعمیر و نگهداری":"Maintenance");
+ return"⚪ "+(fa?"نامشخص":"Unknown");
+}
+function svcDesc(ind,desc,fa){
+ if(!fa)return desc||"";
+ const map={"All Systems Operational":"همهٔ سیستم‌ها سالم‌ان","Partially Degraded Service":"بخشی از سرویس دچار اختلاله","Minor Service Outage":"قطعی جزئی سرویس","Major Service Outage":"قطعی جدی سرویس","Partial System Outage":"قطعی بخشی از سیستم","Major System Outage":"قطعی جدی سیستم","Service Under Maintenance":"سرویس در حال تعمیر و نگهداریه"};
+ if(map[desc])return map[desc];
+ return{none:"همهٔ سیستم‌ها سالم‌ان",minor:"اختلال جزئی گزارش شده",major:"اختلال جدی گزارش شده",critical:"قطعی گزارش شده",maintenance:"تعمیر و نگهداری برنامه‌ریزی‌شده"}[ind]||desc||"";
+}
+async function svcFetchOne(svc){
+ if(svc.google){
+  const d=await fetchJSON("https://www.google.com/appsstatus/dashboard/incidents.json",15000);
+  const now=Date.now();
+  const ongoing=(Array.isArray(d)?d:[]).filter(x=>!x.end||new Date(x.end).getTime()>now);
+  if(!ongoing.length)return{name:svc.name,ind:"none",desc:"All Systems Operational"};
+  const names=[...new Set(ongoing.map(x=>x.service_name).filter(Boolean))].slice(0,4).join(", ");
+  return{name:svc.name,ind:ongoing.some(x=>x.severity==="high")?"major":"minor",desc:(LANG==="fa"?"حادثهٔ باز برای: ":"Ongoing incident: ")+names};
+ }
+ const d=await fetchJSON(svc.url,12000);
+ const st=(d&&d.status)||{};
+ return{name:svc.name,ind:st.indicator||"unknown",desc:st.description||""};
+}
+
+/* --- IP / ASN / VPN check --- */
+function vpnVerdict(d){
+ const fa=LANG==="fa";
+ const conn=(d&&d.connection)||{};
+ const type=String(conn.type||"").toLowerCase();
+ const org=String(conn.org||conn.isp||d.org||"").toLowerCase();
+ const dcWords=["hosting","datacenter","data center","cloud","server","vpn","proxy","digitalocean","hetzner","ovh","amazon","aws","google","microsoft","azure","cloudflare","linode","vultr","m247","datacamp","leaseweb","contabo","oracle","alibaba","tencent","choopa","quadranet","psychz","cogent","gcore","cdn77","bunny","fastly","akamai"];
+ const hit=dcWords.find(w=>org.includes(w));
+ let score=0;const reasons=[];
+ if(type==="hosting"){score+=3;reasons.push(fa?"نوع شبکه «هاستینگ/دیتاسنتر» ثبت شده":"Network type is registered as hosting/datacenter")}
+ else if(type==="business"){score+=1;reasons.push(fa?"نوع شبکه «تجاری» ثبت شده":"Network type is registered as business")}
+ else if(type){reasons.push((fa?"نوع شبکه: ":"Network type: ")+type)}
+ if(hit&&type!=="hosting"){score+=2;reasons.push(fa?"نام شبکه شبیه شرکت‌های ابری/دیتاسنتره":"Network name looks like a cloud/datacenter company")}
+ if(!reasons.length)reasons.push(fa?"نشانهٔ خاصی از دیتاسنتر دیده نشد":"No datacenter signs found");
+ const label=score>=3?(fa?"🟠 احتمال بالا — شبیه VPN/پروکسی/دیتاسنتر":"🟠 High — looks like VPN/proxy/datacenter")
+  :score>=1?(fa?"🟡 احتمال متوسط":"🟡 Medium chance")
+  :(fa?"🟢 احتمال کم — شبیه اینترنت معمولی/خانگی":"🟢 Low — looks like a normal/residential connection");
+ return{label,reasons:reasons.join("؛ ")};
+}
+async function ipInfoFetch(ip){
+ try{
+  const d=await fetchJSON("https://ipwho.is/"+(ip?encodeURIComponent(ip):""),12000);
+  if(d&&d.success!==false&&d.ip)return d;
+ }catch(e){}
+ if(!ip){
+  const d=await fetchJSON("https://ipinfo.io/json",12000);
+  const m=String(d.org||"").match(/^(AS\d+)\s*(.*)$/);
+  return{ip:d.ip,country:d.country,city:d.city,region:d.region,connection:{asn:m?m[1].replace("AS",""):null,org:m?m[2]:d.org,isp:m?m[2]:d.org},timezone:{id:d.timezone}};
+ }
+ throw new Error("ipinfo failed");
+}
+
+/* --- Dictionary --- */
+function htmlLines(html){
+ const txt=String(html||"")
+  .replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ")
+  .replace(/<\/(p|div|li|h\d|tr|section|article)>/gi,"\n").replace(/<br\s*\/?>/gi,"\n")
+  .replace(/<[^>]+>/g," ");
+ const ta=document.createElement("textarea");ta.innerHTML=txt;
+ return ta.value.split("\n").map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean);
+}
+function vajehyabSections(html){
+ const parts=String(html||"").split(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+ const secs={};
+ for(let i=1;i<parts.length-1;i+=2){
+  const title=htmlLines(parts[i]).join(" ").trim();
+  if(title&&!(title in secs))secs[title]=htmlLines(parts[i+1]);
+ }
+ return{secs,head:htmlLines(parts[0]||"")};
+}
+async function translateWord(q,from,to){
+ try{
+  const d=await fetchJSON("https://api.mymemory.translated.net/get?q="+encodeURIComponent(q.slice(0,450))+"&langpair="+from+"|"+to,10000);
+  const out=d.responseData&&d.responseData.translatedText;
+  if(out&&!/INVALID|QUERY LENGTH|MYMEMORY WARNING/i.test(out))return out;
+ }catch(e){}
+ try{
+  const g=await fetchJSON("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+from+"&tl="+to+"&dt=t&q="+encodeURIComponent(q),10000);
+  const out=(g&&g[0]||[]).map(seg=>seg&&seg[0]||"").join("");
+  if(out)return out;
+ }catch(e){}
+ return null;
+}
+async function dictApiEn(word){
+ for(let attempt=0;attempt<2;attempt++){
+ try{
+  const d=await fetchJSON("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(word.toLowerCase()),12000);
+  if(!Array.isArray(d)||!d.length)return null;
+  const e=d[0];
+  const phon=(e.phonetics||[]).find(p=>p.text)||{};
+  const audio=((e.phonetics||[]).find(p=>p.audio)||{}).audio||"";
+  const defs=[],syns=[];let example="";
+  (e.meanings||[]).slice(0,3).forEach(m=>{
+   const df=(m.definitions||[])[0];
+   if(df&&df.definition)defs.push(m.partOfSpeech+": "+df.definition);
+   (m.synonyms||[]).forEach(s=>{if(syns.length<6&&!syns.includes(s))syns.push(s)});
+   if(!example){const ex=(m.definitions||[]).find(x=>x.example);if(ex)example=ex.example}
+  });
+  return{word:e.word||word,phonetic:e.phonetic||phon.text||"",audio,defs,syns,example};
+ }catch(err){}
+ }
+ return null;
+}
+async function wiktionaryFa(word){
+ try{
+  const d=await fetchJSON("https://fa.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles="+encodeURIComponent(word),12000);
+  const pages=d&&d.query&&d.query.pages;const p=pages&&Object.values(pages)[0];
+  const ex=p&&p.extract;if(!ex)return null;
+  const lines=ex.split("\n").map(l=>l.trim()).filter(Boolean);
+  let pron="",defs=[];let mode="";
+  for(const l of lines){
+   const h=l.match(/^=+\s*(.+?)\s*=+$/);
+   if(h){mode=h[1];continue}
+   if(/تلفظ|آوایش/.test(mode)&&!pron&&l.includes("/"))pron=l;
+   else if(/^(اسم|فعل|صفت|قید|حرف|ضمیر|صوت)/.test(mode)&&l.length>8&&defs.length<3&&l!==word)defs.push(l);
+  }
+  if(!defs.length&&!pron)return null;
+  return{pron,defs};
+ }catch(e){return null}
+}
+
+/* --- Iran holidays (official calendar data built in: 1405-1406) --- */
+const HOLIDAYS_EMBEDDED=[
+["2026-03-21","آغاز نوروز + عید سعید فطر","Nowruz + Eid al-Fitr"],["2026-03-22","عید نوروز + تعطیل عید فطر","Nowruz holiday"],["2026-03-23","عید نوروز","Nowruz holiday"],["2026-03-24","عید نوروز","Nowruz holiday"],
+["2026-04-01","روز جمهوری اسلامی ایران","Islamic Republic Day"],["2026-04-02","روز طبیعت (سیزده‌به‌در)","Nature Day (Sizdah Bedar)"],["2026-04-14","شهادت امام جعفر صادق (ع)","Martyrdom of Imam Ja'far al-Sadiq"],
+["2026-05-27","عید سعید قربان","Eid al-Adha"],["2026-06-04","عید غدیر خم + رحلت امام خمینی","Eid al-Ghadir + Death of Imam Khomeini"],["2026-06-05","قیام ۱۵ خرداد","15 Khordad uprising"],
+["2026-06-24","تاسوعای حسینی","Tasua"],["2026-06-25","عاشورای حسینی","Ashura"],["2026-08-04","اربعین حسینی","Arbaeen"],
+["2026-08-12","رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)","Death of the Prophet & Martyrdom of Imam Hasan"],["2026-08-13","شهادت امام رضا (ع)","Martyrdom of Imam Reza"],
+["2026-08-21","شهادت امام حسن عسکری (ع)","Martyrdom of Imam Hasan al-Askari"],["2026-08-30","ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)","Birth of the Prophet & Imam Ja'far al-Sadiq"],
+["2026-11-13","شهادت حضرت فاطمه زهرا (س)","Martyrdom of Fatimah al-Zahra"],["2026-12-23","ولادت امام علی (ع) و روز پدر","Birth of Imam Ali & Father's Day"],
+["2027-01-06","مبعث پیامبر اکرم (ص)","Mab'ath of the Prophet"],["2027-01-24","ولادت حضرت قائم (عج) — نیمه شعبان","Birth of Imam Mahdi (Mid-Sha'ban)"],
+["2027-02-11","پیروزی انقلاب اسلامی ایران","Victory of the Islamic Revolution"],["2027-02-28","شهادت امام علی (ع)","Martyrdom of Imam Ali"],
+["2027-03-10","عید سعید فطر","Eid al-Fitr"],["2027-03-11","تعطیل به مناسبت عید فطر","Eid al-Fitr holiday"],["2027-03-20","روز ملی شدن صنعت نفت ایران","Oil Nationalization Day"],
+["2027-03-21","آغاز نوروز","Nowruz"],["2027-03-22","عید نوروز","Nowruz holiday"],["2027-03-23","عید نوروز","Nowruz holiday"],["2027-03-24","عید نوروز","Nowruz holiday"],
+["2027-04-01","روز جمهوری اسلامی ایران","Islamic Republic Day"],["2027-04-02","روز طبیعت (سیزده‌به‌در)","Nature Day (Sizdah Bedar)"],["2027-04-03","شهادت امام جعفر صادق (ع)","Martyrdom of Imam Ja'far al-Sadiq"],
+["2027-05-17","عید سعید قربان","Eid al-Adha"],["2027-05-25","عید سعید غدیر خم","Eid al-Ghadir"],["2027-06-04","رحلت امام خمینی","Death of Imam Khomeini"],["2027-06-05","قیام ۱۵ خرداد","15 Khordad uprising"],
+["2027-06-14","تاسوعای حسینی","Tasua"],["2027-06-15","عاشورای حسینی","Ashura"],["2027-07-25","اربعین حسینی","Arbaeen"],
+["2027-08-02","رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)","Death of the Prophet & Martyrdom of Imam Hasan"],["2027-08-03","شهادت امام رضا (ع)","Martyrdom of Imam Reza"],
+["2027-08-11","شهادت امام حسن عسکری (ع)","Martyrdom of Imam Hasan al-Askari"],["2027-08-20","ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)","Birth of the Prophet & Imam Ja'far al-Sadiq"],
+["2027-11-02","شهادت حضرت فاطمه زهرا (س)","Martyrdom of Fatimah al-Zahra"],["2027-12-12","ولادت امام علی (ع) و روز پدر","Birth of Imam Ali & Father's Day"],
+["2027-12-26","مبعث پیامبر اکرم (ص)","Mab'ath of the Prophet"],["2028-01-13","ولادت حضرت قائم (عج) — نیمه شعبان","Birth of Imam Mahdi (Mid-Sha'ban)"],
+["2028-02-11","پیروزی انقلاب اسلامی ایران","Victory of the Islamic Revolution"],["2028-02-17","شهادت امام علی (ع)","Martyrdom of Imam Ali"],
+["2028-02-27","عید سعید فطر","Eid al-Fitr"],["2028-02-28","تعطیل به مناسبت عید فطر","Eid al-Fitr holiday"],["2028-03-19","روز ملی شدن صنعت نفت ایران","Oil Nationalization Day"]
+];
+const JAL_BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+const jdiv=(a,b)=>Math.trunc(a/b),jmod=(a,b)=>a-Math.trunc(a/b)*b;
+function jalCal(jy){
+ const bl=JAL_BREAKS.length;const gy=jy+621;let leapJ=-14,jp=JAL_BREAKS[0],jump=0;
+ for(let i=1;i<bl;i++){const jm=JAL_BREAKS[i];jump=jm-jp;if(jy<jm)break;leapJ+=jdiv(jump,33)*8+jdiv(jmod(jump,33),4);jp=jm}
+ let n=jy-jp;leapJ+=jdiv(n,33)*8+jdiv(jmod(n,33)+3,4);
+ if(jmod(jump,33)===4&&jump-n===4)leapJ+=1;
+ const leapG=jdiv(gy,4)-jdiv((jdiv(gy,100)+1)*3,4)-150;
+ const march=20+leapJ-leapG;
+ if(jump-n<6)n=n-jump+jdiv(jump+4,33)*33;
+ let leap=jmod(jmod(n+1,33)-1,4);if(leap===-1)leap=4;
+ return{leap,gy,march};
+}
+const g2d=(gy,gm,gd)=>{let d=jdiv((gy+jdiv(gm-8,6)+100100)*1461,4)+jdiv(153*jmod(gm+9,12)+2,5)+gd-34840408;d=d-jdiv(jdiv(gy+100100+jdiv(gm-8,6),100)*3,4)+752;return d};
+function d2g(jdn){let j=4*jdn+139361631;j=j+jdiv(jdiv(4*jdn+183187720,146097)*3,4)*4-3908;const i=jdiv(jmod(j,1461),4)*5+308;const gd=jdiv(jmod(i,153),5)+1;const gm=jmod(jdiv(i,153),12)+1;const gy=jdiv(j,1461)-100100+jdiv(8-gm,6);return{gy,gm,gd}}
+const j2d=(jy,jm,jd)=>{const r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-jdiv(jm,7)*(jm-7)+jd-1};
+function d2j(jdn){const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy);const jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;
+ if(k>=0){if(k<=185)return{jy,jm:1+jdiv(k,31),jd:jmod(k,31)+1};k-=186}
+ else{jy-=1;k+=179;if(r.leap===1)k+=1}
+ return{jy,jm:7+jdiv(k,30),jd:jmod(k,30)+1}}
+const jalToDate=(jy,jm,jd)=>{const g=d2g(j2d(jy,jm,jd));return new Date(Date.UTC(g.gy,g.gm-1,g.gd,12))};
+const dateToJal=d=>d2j(g2d(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()));
+function tehranToday(){
+ try{
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const o={};parts.forEach(p=>o[p.type]=p.value);
+  return new Date(Date.UTC(+o.year,+o.month-1,+o.day,12));
+ }catch(e){const n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),12))}
+}
+const isoOf=d=>"\u2066"+d.toISOString().slice(0,10)+"\u2069";
+const daysBetween=(a,b)=>Math.round((b-a)/86400000);
+function fmtJalali(d,fa){
+ try{return new Intl.DateTimeFormat(fa?"fa-IR-u-ca-persian-nu-latn":"en-u-ca-persian",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"}).format(d).replace(/\s*AP$/,"")}
+ catch(e){const j=dateToJal(d);return j.jy+"/"+j.jm+"/"+j.jd}
+}
+function fmtWeekday(d,fa){
+ try{return new Intl.DateTimeFormat(fa?"fa-IR":"en-US",{timeZone:"UTC",weekday:"long"}).format(d)}catch(e){return""}
+}
+function allHolidays(today){
+ const map=new Map();
+ const fixed=[[1,1,"آغاز نوروز","Nowruz"],[1,2,"عید نوروز","Nowruz holiday"],[1,3,"عید نوروز","Nowruz holiday"],[1,4,"عید نوروز","Nowruz holiday"],
+  [1,12,"روز جمهوری اسلامی ایران","Islamic Republic Day"],[1,13,"روز طبیعت (سیزده‌به‌در)","Nature Day (Sizdah Bedar)"],
+  [3,14,"رحلت امام خمینی","Death of Imam Khomeini"],[3,15,"قیام ۱۵ خرداد","15 Khordad uprising"],
+  [11,22,"پیروزی انقلاب اسلامی ایران","Victory of the Islamic Revolution"],[12,29,"روز ملی شدن صنعت نفت ایران","Oil Nationalization Day"]];
+ const jy=dateToJal(today).jy;
+ for(let y=jy-1;y<=jy+2;y++)fixed.forEach(f=>{const d=jalToDate(y,f[0],f[1]);map.set(d.toISOString().slice(0,10),{date:d,fa:f[2],en:f[3]})});
+ HOLIDAYS_EMBEDDED.forEach(h=>{const d=new Date(h[0]+"T12:00:00Z");map.set(h[0],{date:d,fa:h[1],en:h[2]})});
+ return[...map.values()].sort((a,b)=>a.date-b.date);
+}
+function nextJalaliEvent(today,jm,jd){
+ const jy=dateToJal(today).jy;
+ for(let y=jy-1;y<=jy+2;y++){const d=jalToDate(y,jm,jd);if(daysBetween(today,d)>=0)return d}
+ return jalToDate(jy+2,jm,jd);
+}
+function nextChaharshanbeSuri(today){
+ const jy=dateToJal(today).jy;
+ for(let y=jy-1;y<=jy+2;y++){
+  const lastDay=jalCal(y).leap===0?30:29;
+  let d=jalToDate(y,12,lastDay);
+  while(d.getUTCDay()!==2)d=new Date(d.getTime()-86400000);
+  if(daysBetween(today,d)>=0)return d;
+ }
+ return today;
+}
+
+/* --- Iran phone prefixes (offline data) --- */
+const PHONE_MOBILE=[
+ {opFa:"همراه اول",opEn:"Hamrah-e Aval (MCI)",ranges:[[910,919],[990,996]],noteFa:"",noteEn:""},
+ {opFa:"ایرانسل",opEn:"Irancell",list:[900,901,902,903,904,905,930,933,934,935,936,937,938,939],noteFa:"",noteEn:""},
+ {opFa:"ایرانسل (اینترنت ثابت بی‌سیم TD-LTE)",opEn:"Irancell (TD-LTE fixed wireless)",list:[941],noteFa:"معمولاً سیم‌کارت مودم/دیتاست، نه گوشی",noteEn:"Usually a modem/data SIM, not a phone"},
+ {opFa:"رایتل",opEn:"Rightel",ranges:[[920,923]],noteFa:"",noteEn:""},
+ {opFa:"تالیا (اپراتور قدیمی)",opEn:"Taliya (legacy operator)",list:[932],noteFa:"",noteEn:""},
+ {opFa:"شاتل موبایل (اپراتور مجازی)",opEn:"Shatel Mobile (MVNO)",list:[998],noteFa:"",noteEn:""},
+ {opFa:"اپراتور مجازی (MVNO)",opEn:"Virtual operator (MVNO)",list:[999],noteFa:"",noteEn:""}
+];
+const PHONE_MVNO5={"09981":["شاتل موبایل","Shatel Mobile"],"09982":["شاتل موبایل","Shatel Mobile"],"09988":["همراه هوشمند آینده (مجازی)","Hamrah-e Hooshmand-e Ayandeh (MVNO)"],
+ "09990":["لوتوس‌تل (مجازی)","LotusTel (MVNO)"],"09991":["آپتل (مجازی)","Aptel (MVNO)"],"09992":["فناپ موبایل (مجازی)","Fanap Mobile (MVNO)"],
+ "09998":["آرین‌تل (مجازی)","ArianTel (MVNO)"],"09999":["سامانتل (مجازی)","Samantel (MVNO)"]};
+const PHONE_REGION={"0910":["کشوری","Nationwide"],"0911":["مازندران، گلستان، گیلان","Mazandaran, Golestan, Gilan"],
+ "0912":["تهران و استان‌های مجاور","Tehran & neighboring provinces"],"0913":["اصفهان، یزد، چهارمحال و بختیاری، کرمان","Isfahan, Yazd, Chaharmahal & Bakhtiari, Kerman"],
+ "0914":["آذربایجان شرقی و غربی، اردبیل","East & West Azerbaijan, Ardabil"],"0915":["خراسان‌ها و سیستان و بلوچستان","Khorasan provinces & Sistan and Baluchestan"],
+ "0916":["خوزستان، لرستان","Khuzestan, Lorestan"],"0917":["فارس، بوشهر، کهگیلویه و بویراحمد، هرمزگان","Fars, Bushehr, Kohgiluyeh & Boyer-Ahmad, Hormozgan"],
+ "0918":["کرمانشاه، کردستان، ایلام، همدان","Kermanshah, Kurdistan, Ilam, Hamadan"],"0919":["تهران و استان‌های مجاور","Tehran & neighboring provinces"]};
+const PHONE_LANDLINE={
+ "011":["مازندران","ساری","Mazandaran","Sari"],"013":["گیلان","رشت","Gilan","Rasht"],"017":["گلستان","گرگان","Golestan","Gorgan"],
+ "021":["تهران","تهران","Tehran","Tehran"],"023":["سمنان","سمنان","Semnan","Semnan"],"024":["زنجان","زنجان","Zanjan","Zanjan"],
+ "025":["قم","قم","Qom","Qom"],"026":["البرز","کرج","Alborz","Karaj"],"028":["قزوین","قزوین","Qazvin","Qazvin"],
+ "031":["اصفهان","اصفهان","Isfahan","Isfahan"],"034":["کرمان","کرمان","Kerman","Kerman"],"035":["یزد","یزد","Yazd","Yazd"],
+ "038":["چهارمحال و بختیاری","شهرکرد","Chaharmahal & Bakhtiari","Shahrekord"],"041":["آذربایجان شرقی","تبریز","East Azerbaijan","Tabriz"],
+ "044":["آذربایجان غربی","ارومیه","West Azerbaijan","Urmia"],"045":["اردبیل","اردبیل","Ardabil","Ardabil"],
+ "051":["خراسان رضوی","مشهد","Razavi Khorasan","Mashhad"],"054":["سیستان و بلوچستان","زاهدان","Sistan & Baluchestan","Zahedan"],
+ "056":["خراسان جنوبی","بیرجند","South Khorasan","Birjand"],"058":["خراسان شمالی","بجنورد","North Khorasan","Bojnord"],
+ "061":["خوزستان","اهواز","Khuzestan","Ahvaz"],"066":["لرستان","خرم‌آباد","Lorestan","Khorramabad"],
+ "071":["فارس","شیراز","Fars","Shiraz"],"074":["کهگیلویه و بویراحمد","یاسوج","Kohgiluyeh & Boyer-Ahmad","Yasuj"],
+ "076":["هرمزگان","بندرعباس","Hormozgan","Bandar Abbas"],"077":["بوشهر","بوشهر","Bushehr","Bushehr"],
+ "081":["همدان","همدان","Hamadan","Hamadan"],"083":["کرمانشاه","کرمانشاه","Kermanshah","Kermanshah"],
+ "084":["ایلام","ایلام","Ilam","Ilam"],"086":["مرکزی","اراک","Markazi","Arak"],"087":["کردستان","سنندج","Kurdistan","Sanandaj"]};
+function normalizePhone(raw){
+ let s=faNum(String(raw||"")).replace(/[\s\-()]/g,"");
+ if(s.startsWith("+98"))s="0"+s.slice(3);
+ else if(s.startsWith("0098"))s="0"+s.slice(4);
+ else if(/^98\d{10}$/.test(s))s="0"+s.slice(2);
+ else if(/^9\d{9}$/.test(s))s="0"+s;
+ else if(/^[1-8]\d{9}$/.test(s))s="0"+s;
+ return s;
+}
+
+function wireV3(){
+ const fa=()=>LANG==="fa";
+ if($("svcBtn"))$("svcBtn").onclick=()=>run("svcBtn","svcStatus",async()=>{
+  const results=await Promise.all(SVC_LIST.map(async svc=>{
+   try{return await svcFetchOne(svc)}catch(e){return{name:svc.name,ind:"error",desc:""}}
+  }));
+  const ok=results.filter(r=>r.ind!=="error");
+  if(!ok.length)throw new Error("svc failed");
+  const el=$("svcResult");
+  el.innerHTML=results.map(r=>{
+   const badge=r.ind==="error"?"⚪ "+(fa()?"جواب نداد":"No reply"):svcBadge(r.ind,fa());
+   const desc=r.ind==="error"?"":svcDesc(r.ind,r.desc,fa());
+   return'<div class="result-line"><span>'+esc(r.name)+'</span><span class="v'+(fa()?" fa":"")+'">'+esc(badge+(desc?" — "+desc:""))+"</span></div>";
+  }).join("");
+  el.classList.add("show");
+  const bad=ok.filter(r=>r.ind!=="none").length;
+  setStatus("svcStatus","✅ "+ok.length+"/"+results.length+" "+(fa()?"سرویس جواب دادن":"services replied")+(bad?" · "+bad+" "+(fa()?"اختلال دارن":"with issues"):" · "+(fa()?"همه سالمن 🎉":"all operational 🎉")),"success");
+ });
+ if($("ipiBtn")){
+  const go=()=>run("ipiBtn","ipiStatus",async()=>{
+   const raw=faNum($("ipiInput").value.trim());
+   if(raw&&!/^(\d{1,3}\.){3}\d{1,3}$/.test(raw)&&!/^[0-9a-fA-F:]+$/.test(raw))throw new Error("invalid");
+   const d=await ipInfoFetch(raw||null);
+   const conn=d.connection||{};
+   const verdict=vpnVerdict(d);
+   v3Rows("ipiResult",[
+    ["IP",d.ip||"—"],
+    [fa()?"کشور":"Country",((d.flag&&d.flag.emoji)?d.flag.emoji+" ":"")+(d.country||"—")+(d.country_code?" ("+d.country_code+")":"")],
+    [fa()?"شهر / منطقه":"City / region",[d.city,d.region].filter(Boolean).join("، ")||"—"],
+    ["ASN",conn.asn?("AS"+conn.asn):"—"],
+    [fa()?"نام شبکه / ارائه‌دهنده":"Network / ISP",conn.org||conn.isp||"—"],
+    [fa()?"نوع شبکه":"Network type",conn.type||"—"],
+    [fa()?"منطقه زمانی":"Timezone",(d.timezone&&d.timezone.id)||"—"],
+    [fa()?"تشخیص تقریبی VPN/پروکسی":"Approx. VPN/proxy check",verdict.label],
+    [fa()?"دلیل":"Why",verdict.reasons]
+   ]);
+   setStatus("ipiStatus","✅","success");
+  });
+  $("ipiBtn").onclick=go;
+  $("ipiInput").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+ }
+ if($("dictBtn")){
+  const go=()=>run("dictBtn","dictStatus",async()=>{
+   const word=$("dictInput").value.trim();
+   if(!word)throw new Error("empty");
+   const isFa=hasFa(word);
+   const pairs=[];let audio="";const sources=[];
+   let vj=null;
+   for(let attempt=0;attempt<2&&!vj;attempt++){
+    try{
+     const html=await fetchText("https://vajehyab.com/?q="+encodeURIComponent(word),15000);
+     vj=vajehyabSections(html);
+     if(vj.secs["معنی"])sources.push(fa()?"واژه‌یاب":"Vajehyab");
+    }catch(e){}
+   }
+   if(isFa){
+    const meaning=vj&&vj.secs["معنی"];
+    if(meaning&&meaning.length){
+     const pronLine=meaning.find(l=>/\/[^/]+\//.test(l));
+     if(pronLine)pairs.push([fa()?"تلفظ":"Pronunciation",pronLine]);
+     const defs=[];for(const l of meaning){if(l===pronLine)continue;if(/\/[^/]+\//.test(l)&&defs.length)break;if(/فرهنگ فارسی/.test(l))continue;defs.push(l);if(defs.length>=6)break}
+     if(defs.length)pairs.push([fa()?"معنی":"Meaning (Persian)",defs.join(" ")]);
+    }
+    const syn=vj&&vj.secs["مترادف"];
+    if(syn&&syn.length)pairs.push([fa()?"مترادف":"Synonyms (Persian)",syn.join(" ").slice(0,220)]);
+    const pure=vj&&vj.secs["برابر پارسی"];
+    if(pure&&pure.length)pairs.push([fa()?"برابر پارسی":"Pure Persian equivalent",pure.join(" ").slice(0,160)]);
+    let enWord="";
+    const dic=vj&&vj.secs["دیکشنری"];
+    if(dic&&dic.length){
+     const items=dic.join(" ").split(",").map(x=>x.trim()).filter(Boolean);
+     enWord=items.find(x=>/^[A-Za-z][A-Za-z' -]*$/.test(x)&&!x.endsWith("-"))||"";
+     if(items.length)pairs.push([fa()?"معادل انگلیسی":"English equivalent",items.slice(0,6).join(", ")]);
+    }
+    if(!enWord){const tr=await translateWord(word,"fa","en");if(tr&&/^[A-Za-z' -]+$/.test(tr.trim()))enWord=tr.trim()}
+    try{
+     const html=await fetchText("https://vajehyab.com/dehkhoda/"+encodeURIComponent(word),15000);
+     const sec=vajehyabSections(html).secs["لغت‌نامه دهخدا"];
+     if(sec&&sec.length){pairs.push([fa()?"لغت‌نامه دهخدا":"Dehkhoda dictionary",sec.join(" ").slice(0,650)+"…"]);if(!sources.length)sources.push(fa()?"واژه‌یاب":"Vajehyab")}
+    }catch(e){}
+    if(!pairs.length){
+     const wk=await wiktionaryFa(word);
+     if(wk){if(wk.pron)pairs.push([fa()?"تلفظ":"Pronunciation",wk.pron]);if(wk.defs.length)pairs.push([fa()?"معنی":"Meaning (Persian)",wk.defs.join(" ")]);sources.push(fa()?"ویکی‌واژه":"Wiktionary")}
+    }
+    if(enWord){
+     const en=await dictApiEn(enWord.split(" ")[0]);
+     if(en){
+      if(en.phonetic)pairs.push([fa()?"تلفظ انگلیسی":"English pronunciation",enWord+" "+en.phonetic]);
+      if(en.example)pairs.push([fa()?"مثال انگلیسی":"English example",en.example]);
+      audio=en.audio;sources.push("Free Dictionary API");
+     }
+    }
+   }else{
+    const en=await dictApiEn(word);
+    const meaning=vj&&vj.secs["معنی"];
+    let faMeaning=meaning?meaning.filter(l=>!["صوت","اسم","فعل","صفت","قید","حرف ندا"].includes(l.trim())).join(" · ").replace(/\s+/g," ").slice(0,260):"";
+    if(!faMeaning){const tr=await translateWord(word,"en","fa");if(tr)faMeaning=tr}
+    if(faMeaning)pairs.push([fa()?"معنی فارسی":"Persian meaning",faMeaning]);
+    let pron=en&&en.phonetic;
+    if(!pron&&vj){const m=vj.head.join(" ").match(/\/[^/\s][^/]*\//);if(m)pron=m[0]}
+    if(pron)pairs.push([fa()?"تلفظ":"Pronunciation",pron]);
+    if(en){
+     en.defs.forEach((d,i)=>pairs.push([(fa()?"تعریف انگلیسی ":"English definition ")+(i+1),d]));
+     if(en.syns.length)pairs.push([fa()?"مترادف انگلیسی":"English synonyms",en.syns.join(", ")]);
+     if(en.example)pairs.push([fa()?"مثال":"Example",en.example]);
+     audio=en.audio;sources.push("Free Dictionary API");
+    }
+   }
+   if(!pairs.length)throw new Error("dict not found");
+   if(sources.length)pairs.push([fa()?"منبع":"Source",[...new Set(sources)].join(" + ")]);
+   v3Rows("dictResult",pairs);
+   if(audio){
+    const div=document.createElement("div");
+    div.innerHTML='<audio controls preload="none" style="width:100%;margin-top:10px" src="'+esc(audio)+'"></audio>';
+    $("dictResult").appendChild(div);
+   }
+   setStatus("dictStatus","✅","success");
+  });
+  $("dictBtn").onclick=go;
+  $("dictInput").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+ }
+ if($("holBtn")){
+  const go=()=>{
+   const today=tehranToday();
+   const upcoming=allHolidays(today).filter(h=>daysBetween(today,h.date)>=0);
+   const pairs=[];
+   pairs.push([fa()?"امروز":"Today",fmtWeekday(today,fa())+" · "+fmtJalali(today,fa())+" · "+isoOf(today)]);
+   const next=upcoming[0];
+   if(next){
+    const dd=daysBetween(today,next.date);
+    pairs.push([fa()?"تعطیلی بعدی":"Next holiday",(fa()?next.fa:next.en)+" — "+fmtJalali(next.date,fa())+" ("+isoOf(next.date)+") · "+(dd===0?(fa()?"امروزه! 🎉":"today! 🎉"):dd+" "+(fa()?"روز دیگه":"days to go"))]);
+   }
+   const cd=(labelFa,labelEn,d)=>{
+    const dd=daysBetween(today,d);
+    pairs.push([fa()?labelFa:labelEn,fmtJalali(d,fa())+" ("+isoOf(d)+") · "+(dd===0?(fa()?"امروزه! 🎉":"today! 🎉"):dd+" "+(fa()?"روز مانده":"days left"))]);
+   };
+   cd("🌱 شمارش معکوس نوروز","🌱 Countdown to Nowruz",nextJalaliEvent(today,1,1));
+   cd("🍉 شمارش معکوس یلدا","🍉 Countdown to Yalda",nextJalaliEvent(today,9,30));
+   cd("🌿 شمارش معکوس سیزده‌به‌در","🌿 Countdown to Sizdah Bedar",nextJalaliEvent(today,1,13));
+   cd("🔥 شمارش معکوس چهارشنبه‌سوری","🔥 Countdown to Chaharshanbe Suri",nextChaharshanbeSuri(today));
+   upcoming.slice(0,10).forEach(h=>{
+    const dd=daysBetween(today,h.date);
+    pairs.push([fmtJalali(h.date,fa())+" · "+fmtWeekday(h.date,fa()),(fa()?h.fa:h.en)+" · "+isoOf(h.date)+" · "+(dd===0?(fa()?"امروز":"today"):dd+(fa()?" روز دیگه":"d"))]);
+   });
+   v3Rows("holResult",pairs);
+   setStatus("holStatus","✅ "+(fa()?"دادهٔ تعطیلات قمری تا پایان ۱۴۰۶ داخلیه":"Lunar holiday data built in through end of 1406"),"success");
+  };
+  $("holBtn").onclick=go;
+  go();
+ }
+ if($("phBtn")){
+  const go=()=>{
+   const raw=$("phInput").value.trim();
+   if(!raw){setStatus("phStatus",t("enterVal"),"error");return}
+   const s=normalizePhone(raw);
+   if(!/^\d+$/.test(s)||s.length<3||s.length>11){setStatus("phStatus",t("invalid"),"error");return}
+   const pairs=[];
+   const intl=s.length===11?"+98 "+s.slice(1):null;
+   if(s.startsWith("09")){
+    if(s.length<4){setStatus("phStatus",t("invalid"),"error");return}
+    const prefix=s.slice(0,4);const code=parseInt(prefix.slice(1),10);
+    let op=PHONE_MOBILE.find(o=>(o.list&&o.list.includes(code))||(o.ranges&&o.ranges.some(r=>code>=r[0]&&code<=r[1])));
+    const mvno=PHONE_MVNO5[s.slice(0,5)];
+    pairs.push([fa()?"نوع شماره":"Number type",fa()?"📱 موبایل":"📱 Mobile"]);
+    pairs.push([fa()?"شماره استاندارد":"Standard format",s+(intl?" · "+intl:"")]);
+    pairs.push([fa()?"پیش‌شماره":"Prefix",prefix]);
+    if(mvno)pairs.push([fa()?"اپراتور اولیه":"Original operator",fa()?mvno[0]:mvno[1]]);
+    else if(op)pairs.push([fa()?"اپراتور اولیه":"Original operator",fa()?op.opFa:op.opEn]);
+    else pairs.push([fa()?"اپراتور اولیه":"Original operator",fa()?"شناخته نشد؛ شاید پیش‌شمارهٔ تازه‌ای باشه":"Not recognized; it may be a newly allocated prefix"]);
+    if(PHONE_REGION[prefix])pairs.push([fa()?"منطقهٔ پایهٔ صدور":"Original issuing region",fa()?PHONE_REGION[prefix][0]:PHONE_REGION[prefix][1]]);
+    if(op&&((fa()&&op.noteFa)||(!fa()&&op.noteEn)))pairs.push([fa()?"توضیح":"Note",fa()?op.noteFa:op.noteEn]);
+    if(s.length!==11)pairs.push([fa()?"توجه":"Note",fa()?"شماره کامل نیست (موبایل ایران ۱۱ رقمیه)؛ تشخیص از روی پیش‌شماره انجام شد":"Number is incomplete (Iranian mobiles are 11 digits); identified from the prefix"]);
+    pairs.push([fa()?"⚠️ ترابردپذیری":"⚠️ Portability",fa()?"اپراتور فعلی ممکنه به‌خاطر ترابرد با اپراتور اولیه فرق کنه":"The current operator may differ from the original due to number portability"]);
+   }else if(s.startsWith("0")){
+    const area=s.slice(0,3);const info=PHONE_LANDLINE[area];
+    pairs.push([fa()?"نوع شماره":"Number type",fa()?"☎️ تلفن ثابت":"☎️ Landline"]);
+    pairs.push([fa()?"شماره استاندارد":"Standard format",s+(intl?" · "+intl:"")]);
+    pairs.push([fa()?"پیش‌شماره (کد استان)":"Area code",area]);
+    if(info){
+     pairs.push([fa()?"استان":"Province",fa()?info[0]:info[2]]);
+     pairs.push([fa()?"مرکز استان":"Provincial capital",fa()?info[1]:info[3]]);
+     pairs.push([fa()?"توضیح":"Note",fa()?"همهٔ شهرهای استان همین پیش‌شماره رو دارن؛ شهر دقیق از پیش‌شماره معلوم نمی‌شه":"All cities in the province share this area code; the exact city cannot be told from the prefix"]);
+    }else pairs.push([fa()?"استان":"Province",fa()?"این پیش‌شماره در فهرست استان‌ها نیست":"This area code is not in the province list"]);
+    if(s.length!==11)pairs.push([fa()?"توجه":"Note",fa()?"شماره کامل نیست (ثابت ایران با پیش‌شماره ۱۱ رقمیه)؛ تشخیص از روی پیش‌شماره انجام شد":"Number is incomplete (Iranian landlines are 11 digits with area code); identified from the prefix"]);
+   }else{setStatus("phStatus",t("invalid"),"error");return}
+   v3Rows("phResult",pairs);
+   setStatus("phStatus","✅","success");
+  };
+  $("phBtn").onclick=go;
+  $("phInput").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+ }
+ Object.assign(window.FMOnlineTest,{jalToDate,dateToJal,allHolidays,normalizePhone,vpnVerdict,svcBadge,vajehyabSections,tehranToday,nextChaharshanbeSuri});
+}
+
 /* FM CF Config Editor core (adapted) */
 const CF_DEFAULT_CS="TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256";
 const CF_SUGGESTED="188.114.97.6, 188.114.96.6, 104.18.218.220, 104.18.219.220, 172.67.170.51, 172.67.135.96, 104.21.45.12, 162.159.192.104";
@@ -889,8 +1372,8 @@ render();applyLang();applyTheme(store.get("fmo-theme")==="light");wire();
         card.innerHTML =
           "<h3>" + t.title + "</h3>" +
           "<p class=\"fm-about-sub\">" + t.sub + "</p>" +
-          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v2</b></div>" +
-          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>15</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.version + "</span><b>v3</b></div>" +
+          "<div class=\"fm-about-row\"><span>" + t.tools + "</span><b>20</b></div>" +
           "<div class=\"fm-about-row\"><span>" + t.author + "</span><b>Miadfm</b></div>" +
           "<div class=\"fm-about-links\">" +
           "<a class=\"fm-about-star\" href=\"https://github.com/Miadfm/FM-Online\" target=\"_blank\" rel=\"noopener noreferrer\">" + t.star + "</a>" +
