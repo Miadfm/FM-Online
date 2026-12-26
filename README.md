@@ -1,8 +1,8 @@
-# 🌐 FM Panel Online v3.1 — Miadfm Online Tools
+# 🌐 FM Panel Online v4 — Miadfm Online Tools
 
-**20 online tools in a single HTML file.** Network, market prices, daily life & web tools with live data — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**22 online tools in a single HTML file.** Network, market prices, daily life & web tools with live data — download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 3.1 — Bilingual English / Persian**
+**Version 4 — Bilingual English / Persian**
 
 | Desktop — dark | Desktop — light |
 | --- | --- |
@@ -13,19 +13,27 @@
 | <img src="screenshot-mobile-dark.svg" alt="FM Panel Online on mobile, dark theme" width="300" /> | <img src="screenshot-mobile-light.svg" alt="FM Panel Online on mobile, light theme" width="300" /> |
 
 ## Sections
-- **🌍 Network** — my IP & location, IP & ASN info with approximate VPN/proxy detection, DNS lookup, domain info, **FM Ping** speed test (ping, jitter, packet loss, download/upload in MB/s with a 4-color rating calibrated for Iran internet 🔴🟡🟢🔵), **FM CF Config Editor** for subscription links and VLESS/Trojan configs, WebRTC leak & DNS-over-HTTPS check, multi-server world ping
-- **💰 Market** — USD, 18k gold, Emami/half/quarter coin & Tether prices with daily change and currency converter powered by **TGJU** (multi-source fallback), live crypto prices
-- **☀️ Daily** — weather for any city with an hourly temperature & rain chart, translator (Persian / English / Russian / Japanese, with Google Translate fallback), Persian/English dictionary with pronunciation, examples & Dehkhoda entries, official Iranian holidays calendar with Nowruz/Yalda countdowns, Iranian phone prefix lookup (operator & province)
-- **🔗 Web** — live status of famous services (GitHub, Cloudflare, Discord & more), link shortener, password breach check (k-anonymity — your password never leaves your device), multi-site status checker
+- **🌍 Network** — IP & VPN (my IP & location, IP & ASN info with approximate VPN/proxy detection), DNS & domain (DNS lookup, domain info, **DNS speed comparison**), test & speed (WebRTC leak & DNS-over-HTTPS check, multi-server world ping, **FM Ping** speed test with a 4-color rating calibrated for Iran internet 🦁☀️), config & subscription (**FM CF Config Editor**, **subscription link reader**)
+- **💰 Market** — USD, 18k gold, Emami/half/quarter coin & Tether prices with daily change powered by **TGJU** (multi-source fallback), live crypto prices, currency converter
+- **☀️ Daily** — weather for any city with an hourly chart, language (translator Persian / English / Russian / Japanese with Google Translate fallback, Persian/English dictionary with Dehkhoda entries), calendar & phone (official Iranian holidays with Nowruz/Yalda countdowns, Iranian phone prefix lookup)
+- **🔗 Web** — live status of famous services and multi-site status checker, link shortener, password breach check (k-anonymity — your password never leaves your device)
 
 ## Highlights
+- 🎨 **Full redesign, matching FM Panel Offline v6** — floating glass card with gradient glow, circular FM logo, status badge, pill chips and sunken inputs; two-column grid on desktop, single column on mobile
+- 💎 **5 jewel themes in Settings** — Royal Purple, Sapphire Blue, Onyx Black, Wine Red and Emerald Green, saved on your device, alongside light/dark mode
+- 🧭 **Double rail navigation** — main sections on the first rail, subcategories on the second; search opens the right package and tab, favorites kept
+- 📦 **Tidy packages** — related tools share one card with tabs; no tool was removed
+- 🔤 **Role-based embedded fonts** — Persian headings in Estedad, body in IRANYekan; English headings in Sora, body in Inter; technical output in JetBrains Mono
+- 🎛️ **Semantic button colors and explicit labels** — download/confirm green, delete wine red, warning amber, info sapphire; directions written in full in both languages
+- 📝 **A short note under every one of the 22 tools** — what it is and what you should know, in English and Persian
+- ⚡ **New: DNS speed comparison** — six well-known DNS resolvers measured over DNS-over-HTTPS in three rounds, ranked with the fastest marked. Honest limit: the browser measures HTTPS response time, not raw DNS ping, so numbers are a close guide, not a verdict
+- 🔗 **New: subscription link reader** — reads a subscription link, detects base64 or raw text, lists configs neatly without duplicates, copy one or all, or download. If the subscription server blocks browser reading (CORS), paste the subscription text instead. Nothing is sent to any middleman server
+- 💾 **Full-panel backup in Settings** — color theme, light/dark, language and favorites in one file, with import and delete-all behind a confirmation
 - 📦 **Single file** — download `index.html` and open it anywhere, or use it online via GitHub Pages
 - 🌐 English (LTR) and Persian (RTL), with the chosen language remembered
-- 🌙 Light/dark themes, 🔎 tool search and ⭐ favorites
-- ℹ️ **About menu** at the top — version, star & repository links
 - 🔔 **Update notice** — the installed PWA tells you when a new version is ready, with a one-tap refresh
 - 💱 Prices in Toman with English digits, straight from TGJU — with automatic fallback sources if the main one is down, and the last-updated time shown on every price card
-- 🚀 Speed rating made for Iran: under 1 MB/s 🔴, 1–5 🟡, 5–8 🟢, over 8 MB/s 🔵 **Beast**
+- 🚀 Speed rating made for Iran 🦁☀️: under 1 MB/s 🔴, 1–5 🟡, 5–8 🟢, over 8 MB/s 🔵 **Beast**
 
 ## Usage
 - **Online:** open the GitHub Pages link of this repository
@@ -36,33 +44,41 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 > ⭐ If you like the panel, I'd really appreciate a star on GitHub — it really helps! 🙏
 
-🔐 **Sister panel:** [FM Panel Offline](https://github.com/Miadfm/FM-panel) — the fully offline tools (security, text, image & media…) live there, at https://miadfm.github.io/FM-panel/
+🔐 **Sister panel:** [FM Panel Offline v6](https://github.com/Miadfm/FM-panel) — the fully offline tools (security, text, image & media…) live there, at https://miadfm.github.io/FM-panel/
 
 ## License
 [MIT](LICENSE) © 2026 Miadfm
 
 ---
 
-# 🌐 FM Panel Online v3.1 — ابزارهای آنلاین Miadfm
+# 🌐 FM Panel Online v4 — ابزارهای آنلاین Miadfm
 
-**20 ابزار آنلاین در یک فایل HTML تکی.** ابزارهای شبکه، قیمت‌های بازار، روزمره و وب با داده‌های زنده؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**22 ابزار آنلاین در یک فایل HTML تکی.** ابزارهای شبکه، قیمت‌های بازار، روزمره و وب با داده‌های زنده؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 3.1 — دوزبانه انگلیسی / فارسی**
+**نسخه 4 — دوزبانه انگلیسی / فارسی**
 
 ## بخش‌ها
-- **🌍 شبکه** — آی‌پی و موقعیت من، اطلاعات IP و ASN با تشخیص تقریبی VPN و پروکسی، بررسی DNS، اطلاعات دامنه، تست سرعت **FM Ping** (پینگ، جیتر، پکت‌لاس، دانلود/آپلود به مگابایت بر ثانیه با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🔴🟡🟢🔵) و **FM CF Config Editor** برای لینک ساب و کانفیگ‌های VLESS/Trojan، تست نشت WebRTC و وضعیت DNS-over-HTTPS، پینگ چند سرور دنیا
-- **💰 بازار** — قیمت دلار، طلای 18 عیار، سکه و نیم و ربع و تتر با تغییر روزانه و مبدل ارز با قیمت‌های **TGJU** (با منبع جایگزین)، قیمت لحظه‌ای ارز دیجیتال
-- **☀️ روزمره** — آب‌وهوای هر شهر با نمودار ساعتی دما و بارش، مترجم (فارسی / انگلیسی / روسی / ژاپنی، با مترجم گوگل به‌عنوان جایگزین)، دیکشنری فارسی و انگلیسی با تلفظ و مثال و مدخل دهخدا، تقویم تعطیلات رسمی ایران با شمارش معکوس نوروز و یلدا، شناسایی اپراتور و استان از پیش‌شماره تلفن ایران
-- **🔗 وب** — وضعیت زنده سرویس‌های معروف (GitHub و Cloudflare و Discord و چندتای دیگر)، کوتاه‌کننده لینک، بررسی لو رفتن رمز عبور (رمزت هیچ‌وقت از دستگاهت بیرون نمی‌ره) و بررسی وضعیت چند سایت هم‌زمان
+- **🌍 شبکه** — آی‌پی و VPN (آی‌پی و موقعیت من، اطلاعات IP و ASN با تشخیص تقریبی VPN و پروکسی)، DNS و دامنه (بررسی DNS، اطلاعات دامنه، **مقایسه سرعت DNSها**)، تست و سرعت (تست نشت WebRTC و DNS-over-HTTPS، پینگ چند سرور دنیا، تست سرعت **FM Ping** با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🦁☀️)، کانفیگ و سابسکریپشن (**FM CF Config Editor**، **خواندن لینک سابسکریپشن**)
+- **💰 بازار** — قیمت دلار، طلای 18 عیار، سکه و نیم و ربع و تتر با تغییر روزانه از **TGJU** (با منبع جایگزین)، قیمت لحظه‌ای ارز دیجیتال، تبدیل ارز
+- **☀️ روزمره** — آب‌وهوای هر شهر با نمودار ساعتی، زبان (مترجم فارسی / انگلیسی / روسی / ژاپنی با مترجم گوگل به‌عنوان جایگزین، دیکشنری فارسی و انگلیسی با مدخل دهخدا)، تقویم و شماره (تعطیلات رسمی ایران با شمارش معکوس نوروز و یلدا، شناسایی اپراتور و استان از پیش‌شماره)
+- **🔗 وب** — وضعیت زنده سرویس‌های معروف و بررسی وضعیت چند سایت، کوتاه‌کننده لینک، بررسی لو رفتن رمز عبور (رمزت هیچ‌وقت از دستگاهت بیرون نمی‌ره)
 
 ## ویژگی‌ها
+- 🎨 **بازطراحی کامل، هم‌قالب FM Panel Offline v6** — کارت شناور شیشه‌ای با هاله و گرادیان، لوگوی دایره‌ای FM، بج وضعیت، چیپ قرصی و ورودی فرورفته؛ دسکتاپ گرید دو ستونه، موبایل تک‌ستونه
+- 💎 **۵ تم جواهری در تنظیمات** — بنفش سلطنتی، آبی یاقوتی، مشکی اونیکس، قرمز شرابی و سبز زمردی، با ذخیره انتخاب روی دستگاه و کنار حالت روشن و تاریک
+- 🧭 **ریل دوتایی** — ریل اول بخش‌های اصلی و ریل دوم زیر‌دسته‌ها؛ جستجو پکیج و تب درست را باز می‌کند و علاقه‌مندی‌ها ماندن
+- 📦 **پکیج‌های خلوت** — ابزارهای نزدیک در یک کادر با تب؛ هیچ ابزاری حذف نشد
+- 🔤 **فونت‌های نقش‌محور داخل خود فایل** — فارسی عنوان استعداد و متن ایران‌یکان، انگلیسی عنوان Sora و متن Inter و خروجی فنی JetBrains Mono
+- 🎛️ **دکمه‌های معنایی و برچسب صریح** — دانلود و تأیید سبز، پاک‌کردن قرمز شرابی، هشدار کهربایی، اطلاعات آبی؛ جهت‌ها در هر دو زبان با متن کامل
+- 📝 **پی‌نوشت کوتاه زیر هر ۲۲ ابزار** — این ابزار چیه و چه نکته‌ای رو باید بدونی، فارسی و انگلیسی
+- ⚡ **تازه: مقایسه سرعت DNSها** — شش DNS معروف با DNS-over-HTTPS در سه دور سنجیده و رتبه‌بندی می‌شن و سریع‌ترین مشخص می‌شه. محدودیت صادقانه: مرورگر زمان پاسخ HTTPS رو می‌سنجه، نه پینگ خام DNS؛ پس عددها راهنمای نزدیکن، نه حکم قطعی
+- 🔗 **تازه: خواندن لینک سابسکریپشن** — لینک ساب رو می‌خونه، base64 یا متن خام رو خودش تشخیص می‌ده، کانفیگ‌ها رو مرتب و بدون تکراری نشون می‌ده و کپی تکی و همه و دانلود داره. اگه سرور ساب خواندن مرورگر رو بست (CORS)، متن ساب رو بچسبون. هیچ‌چیز به سرور واسطه فرستاده نمی‌شه
+- 💾 **پشتیبان کامل تنظیمات** — تم رنگی، روشن و تاریک، زبان و علاقه‌مندی‌ها در یک فایل، با وارد کردن و پاک‌کردن همه با تأیید
 - 📦 **یک فایل تکی** — فایل `index.html` رو دانلود کن و هرجا بازش کن، یا آنلاین از GitHub Pages استفاده کن
 - 🌐 انگلیسی (چپ‌به‌راست) و فارسی (راست‌به‌چپ) با ذخیره زبان انتخابی
-- 🌙 تم روشن و تاریک، 🔎 جستجوی ابزار و ⭐ علاقه‌مندی‌ها
-- ℹ️ **منوی About** بالای صفحه — نسخه، استار و لینک مخزن
 - 🔔 **پیام نسخه جدید** — نسخه نصب‌شده (PWA) وقتی نسخه تازه‌ای آماده شد خبر می‌ده و با یه کلیک به‌روز می‌شه
 - 💱 قیمت‌ها به تومان و با اعداد انگلیسی، مستقیم از TGJU — با منبع جایگزین خودکار اگه منبع اصلی جواب نده و نمایش ساعت آخرین آپدیت روی کارت‌های قیمت
-- 🚀 رتبه‌بندی سرعت مخصوص ایران: زیر 1 مگابایت 🔴، بین 1 تا 5 🟡، بین 5 تا 8 🟢 و بالای 8 مگابایت 🔵 **خفن**
+- 🚀 رتبه‌بندی سرعت مخصوص ایران 🦁☀️: زیر 1 مگابایت 🔴، بین 1 تا 5 🟡، بین 5 تا 8 🟢 و بالای 8 مگابایت 🔵 **خفن**
 
 ## استفاده
 - **آنلاین:** از لینک GitHub Pages همین مخزن
@@ -73,7 +89,7 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 > ⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی؛ خیلی کمکم می‌کنه! 🙏
 
-🔐 **پنل خواهر:** [FM Panel Offline](https://github.com/Miadfm/FM-panel) — ابزارهای کاملاً آفلاین (امنیت، متن، تصویر و مدیا…) اونجا هستن: https://miadfm.github.io/FM-panel/
+🔐 **پنل خواهر:** [FM Panel Offline v6](https://github.com/Miadfm/FM-panel) — ابزارهای کاملاً آفلاین (امنیت، متن، تصویر و مدیا…) اونجا هستن: https://miadfm.github.io/FM-panel/
 
 ## مجوز
 [MIT](LICENSE) © 2026 Miadfm
