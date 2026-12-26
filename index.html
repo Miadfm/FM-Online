@@ -5,15 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>FM Panel Online v4 — پنل آنلاین Miadfm</title>
 <meta name="description" content="FM Panel Online v4: ابزارهای آنلاین Miadfm — شبکه، بازار، آب‌وهوا، مترجم، دیکشنری، تعطیلات ایران و ویرایش کانفیگ" />
-<meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+<meta name="theme-color" content="#082f6b" />
+  <script>
+    if (/^https?:$/.test(location.protocol)) {
+      var manifest = document.createElement("link");
+      manifest.rel = "manifest"; manifest.href = "manifest.webmanifest";
+      document.head.appendChild(manifest);
+      var touchIcon = document.createElement("link");
+      touchIcon.rel = "apple-touch-icon"; touchIcon.href = "apple-touch-icon.png";
+      document.head.appendChild(touchIcon);
+    }
+  </script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FM Online" />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%90%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232f7df6%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23082f6b%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ctext%20x%3D%2748%27%20y%3D%2764%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3EFM%3C%2Ftext%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2278%22%20r%3D%2217%22%20fill%3D%22%230c061a%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2278%22%20r%3D%229%22%20fill%3D%22none%22%20stroke%3D%22%23bae6fd%22%20stroke-width%3D%222.5%22%2F%3E%3C%2Fsvg%3E" />
 <style>
 
     @font-face {
