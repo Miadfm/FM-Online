@@ -1,8 +1,8 @@
-# 🌐 FM Panel Online v4 — Miadfm Online Tools
+# 🌐 FM Panel Online v5 — Miadfm Online Tools
 
-**22 online tools in a single HTML file.** Network, market prices, daily life & web tools with live data — download `index.html` and open it in any browser, or use it online via GitHub Pages.
+**23 online tools in a single HTML file.** Network, market prices, daily life & web tools with live data — download `index.html` and open it in any browser, or use it online via GitHub Pages.
 
-**Version 4 — Bilingual English / Persian**
+**Version 5 — Bilingual English / Persian**
 
 | Desktop — dark | Desktop — light |
 | --- | --- |
@@ -12,8 +12,12 @@
 | --- | --- |
 | <img src="screenshot-mobile-dark.svg" alt="FM Panel Online on mobile, dark theme" width="300" /> | <img src="screenshot-mobile-light.svg" alt="FM Panel Online on mobile, light theme" width="300" /> |
 
+## What's new in v5
+- 📉 **New: internet disruption status** — confirmed disruption reports for Iran 🦁☀️ and the world from the official NetBlocks feed, with a 24-hour / 7-day view, a per-day chart and a link to every source report. Honest limit: no report means no confirmed report was published, not that the internet is healthy everywhere
+- 🧮 Now **23 online tools** in four sections; the exact approved jewel PWA icon (sapphire blue, globe) is unchanged
+
 ## Sections
-- **🌍 Network** — IP & VPN (my IP & location, IP & ASN info with approximate VPN/proxy detection), DNS & domain (DNS lookup, domain info, **DNS speed comparison**), test & speed (WebRTC leak & DNS-over-HTTPS check, multi-server world ping, **FM Ping** speed test with a 4-color rating calibrated for Iran internet 🦁☀️), config & subscription (**FM CF Config Editor**, **subscription link reader**)
+- **🌍 Network** — IP & VPN (my IP & location, IP & ASN info with approximate VPN/proxy detection), DNS & domain (DNS lookup, domain info, **DNS speed comparison**), test & speed (WebRTC leak & DNS-over-HTTPS check, multi-server world ping, **internet disruption status** from the official NetBlocks feed, **FM Ping** speed test with a 4-color rating calibrated for Iran internet 🦁☀️), config & subscription (**FM CF Config Editor**, **subscription link reader**)
 - **💰 Market** — USD, 18k gold, Emami/half/quarter coin & Tether prices with daily change powered by **TGJU** (multi-source fallback), live crypto prices, currency converter
 - **☀️ Daily** — weather for any city with an hourly chart, language (translator Persian / English / Russian / Japanese with Google Translate fallback, Persian/English dictionary with Dehkhoda entries), calendar & phone (official Iranian holidays with Nowruz/Yalda countdowns, Iranian phone prefix lookup)
 - **🔗 Web** — live status of famous services and multi-site status checker, link shortener, password breach check (k-anonymity — your password never leaves your device)
@@ -44,21 +48,25 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 > ⭐ If you like the panel, I'd really appreciate a star on GitHub — it really helps! 🙏
 
-🔐 **Sister panel:** [FM Panel Offline v6](https://github.com/Miadfm/FM-panel) — the fully offline tools (security, text, image & media…) live there, at https://miadfm.github.io/FM-panel/
+🔐 **Sister panel:** [FM Panel Offline](https://github.com/Miadfm/FM-panel) — the fully offline tools (security, text, image & media…) live there, at https://miadfm.github.io/FM-panel/
 
 ## License
 [MIT](LICENSE) © 2026 Miadfm
 
 ---
 
-# 🌐 FM Panel Online v4 — ابزارهای آنلاین Miadfm
+# 🌐 FM Panel Online v5 — ابزارهای آنلاین Miadfm
 
-**22 ابزار آنلاین در یک فایل HTML تکی.** ابزارهای شبکه، قیمت‌های بازار، روزمره و وب با داده‌های زنده؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
+**23 ابزار آنلاین در یک فایل HTML تکی.** ابزارهای شبکه، قیمت‌های بازار، روزمره و وب با داده‌های زنده؛ فایل `index.html` رو دانلود کن و با هر مرورگری بازش کن، یا آنلاین از GitHub Pages استفاده کن.
 
-**نسخه 4 — دوزبانه انگلیسی / فارسی**
+**نسخه 5 — دوزبانه انگلیسی / فارسی**
+
+## تازه‌های نسخه 5
+- 📉 **تازه: وضعیت اختلال اینترنت** — گزارش‌های تأییدشده اختلال اینترنت ایران 🦁☀️ و جهان از فید رسمی NetBlocks، با نمای ۲۴ ساعت و ۷ روز، نمودار گزارش‌های هر روز و لینک هر گزارش منبع. محدودیت صادقانه: نبودن گزارش یعنی گزارش تأییدشده‌ای منتشر نشده، نه اینکه اینترنت همه‌جا سالم است
+- 🧮 حالا **23 ابزار آنلاین** در چهار بخش؛ آیکون جواهری دقیق نمونه تأییدشده (آبی یاقوتی با کره زمین) دست نخورده
 
 ## بخش‌ها
-- **🌍 شبکه** — آی‌پی و VPN (آی‌پی و موقعیت من، اطلاعات IP و ASN با تشخیص تقریبی VPN و پروکسی)، DNS و دامنه (بررسی DNS، اطلاعات دامنه، **مقایسه سرعت DNSها**)، تست و سرعت (تست نشت WebRTC و DNS-over-HTTPS، پینگ چند سرور دنیا، تست سرعت **FM Ping** با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🦁☀️)، کانفیگ و سابسکریپشن (**FM CF Config Editor**، **خواندن لینک سابسکریپشن**)
+- **🌍 شبکه** — آی‌پی و VPN (آی‌پی و موقعیت من، اطلاعات IP و ASN با تشخیص تقریبی VPN و پروکسی)، DNS و دامنه (بررسی DNS، اطلاعات دامنه، **مقایسه سرعت DNSها**)، تست و سرعت (تست نشت WebRTC و DNS-over-HTTPS، پینگ چند سرور دنیا، **وضعیت اختلال اینترنت** از فید رسمی NetBlocks، تست سرعت **FM Ping** با رتبه‌بندی چهاررنگی مخصوص اینترنت ایران 🦁☀️)، کانفیگ و سابسکریپشن (**FM CF Config Editor**، **خواندن لینک سابسکریپشن**)
 - **💰 بازار** — قیمت دلار، طلای 18 عیار، سکه و نیم و ربع و تتر با تغییر روزانه از **TGJU** (با منبع جایگزین)، قیمت لحظه‌ای ارز دیجیتال، تبدیل ارز
 - **☀️ روزمره** — آب‌وهوای هر شهر با نمودار ساعتی، زبان (مترجم فارسی / انگلیسی / روسی / ژاپنی با مترجم گوگل به‌عنوان جایگزین، دیکشنری فارسی و انگلیسی با مدخل دهخدا)، تقویم و شماره (تعطیلات رسمی ایران با شمارش معکوس نوروز و یلدا، شناسایی اپراتور و استان از پیش‌شماره)
 - **🔗 وب** — وضعیت زنده سرویس‌های معروف و بررسی وضعیت چند سایت، کوتاه‌کننده لینک، بررسی لو رفتن رمز عبور (رمزت هیچ‌وقت از دستگاهت بیرون نمی‌ره)
@@ -70,7 +78,7 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 - 📦 **پکیج‌های خلوت** — ابزارهای نزدیک در یک کادر با تب؛ هیچ ابزاری حذف نشد
 - 🔤 **فونت‌های نقش‌محور داخل خود فایل** — فارسی عنوان استعداد و متن ایران‌یکان، انگلیسی عنوان Sora و متن Inter و خروجی فنی JetBrains Mono
 - 🎛️ **دکمه‌های معنایی و برچسب صریح** — دانلود و تأیید سبز، پاک‌کردن قرمز شرابی، هشدار کهربایی، اطلاعات آبی؛ جهت‌ها در هر دو زبان با متن کامل
-- 📝 **پی‌نوشت کوتاه زیر هر ۲۲ ابزار** — این ابزار چیه و چه نکته‌ای رو باید بدونی، فارسی و انگلیسی
+- 📝 **پی‌نوشت کوتاه زیر هر ۲۳ ابزار** — این ابزار چیه و چه نکته‌ای رو باید بدونی، فارسی و انگلیسی
 - ⚡ **تازه: مقایسه سرعت DNSها** — شش DNS معروف با DNS-over-HTTPS در سه دور سنجیده و رتبه‌بندی می‌شن و سریع‌ترین مشخص می‌شه. محدودیت صادقانه: مرورگر زمان پاسخ HTTPS رو می‌سنجه، نه پینگ خام DNS؛ پس عددها راهنمای نزدیکن، نه حکم قطعی
 - 🔗 **تازه: خواندن لینک سابسکریپشن** — لینک ساب رو می‌خونه، base64 یا متن خام رو خودش تشخیص می‌ده، کانفیگ‌ها رو مرتب و بدون تکراری نشون می‌ده و کپی تکی و همه و دانلود داره. اگه سرور ساب خواندن مرورگر رو بست (CORS)، متن ساب رو بچسبون. هیچ‌چیز به سرور واسطه فرستاده نمی‌شه
 - 💾 **پشتیبان کامل تنظیمات** — تم رنگی، روشن و تاریک، زبان و علاقه‌مندی‌ها در یک فایل، با وارد کردن و پاک‌کردن همه با تأیید
@@ -89,7 +97,7 @@ Open https://miadfm.github.io/FM-Online/ and tap **«نصب برنامه / Insta
 
 > ⭐ اگه از پنل خوشت اومد، ممنون می‌شم توی گیت‌هاب بهش یه استار بدی؛ خیلی کمکم می‌کنه! 🙏
 
-🔐 **پنل خواهر:** [FM Panel Offline v6](https://github.com/Miadfm/FM-panel) — ابزارهای کاملاً آفلاین (امنیت، متن، تصویر و مدیا…) اونجا هستن: https://miadfm.github.io/FM-panel/
+🔐 **پنل خواهر:** [FM Panel Offline](https://github.com/Miadfm/FM-panel) — ابزارهای کاملاً آفلاین (امنیت، متن، تصویر و مدیا…) اونجا هستن: https://miadfm.github.io/FM-panel/
 
 ## مجوز
 [MIT](LICENSE) © 2026 Miadfm
