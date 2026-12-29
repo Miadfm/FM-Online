@@ -1,8 +1,8 @@
 {
   "name": "FM Panel Online",
   "short_name": "FM Online",
-  "version": "5",
-  "description": "FM Panel Online v5 — 23 ابزار آنلاین در یک فایل — شبکه، بازار، روزمره و وب",
+  "version": "6",
+  "description": "FM Panel Online v6 — 27 ابزار آنلاین در یک فایل — شبکه، بازار، روزمره و وب",
   "lang": "fa",
   "dir": "rtl",
   "start_url": ".",
